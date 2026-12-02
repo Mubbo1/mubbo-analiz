@@ -105,10 +105,25 @@ def main():
 
     tvek = {k: vek(v) for k, v in topt.items() if v}
 
+    # Google Lens "tam eşleşmeler" sayfasındaki küçük resimler (Instagram/Trendyol gibi doğrudan açılamayan sayfalar için)
+    lp = os.path.join(DATA, 'merter_lens.bin')
+    lens = tg.coz(lp, o) if os.path.exists(lp) else {}
+
+    def lens_resmi(x):
+        for k, v in lens.get(x['post'], {}).items():
+            if k in x['u']:
+                if v.startswith('u:'):
+                    return resim_url(v[2:])
+                return tg.img(v)
+        return None
+
     def is_(tx):
         t, x = tx
         urls = satici_gorselleri(x['u'])
         ims = [i for i in (resim_url(u) for u in urls) if i is not None]
+        li = lens_resmi(x)
+        if li is not None:
+            ims.append(li)
         return t, x, ims
 
     sonuc = {}

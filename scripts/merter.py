@@ -140,7 +140,9 @@ def main():
     satici = json.load(open(os.path.join(DATA, 'merter_satici.json'))) if os.path.exists(os.path.join(DATA, 'merter_satici.json')) else {}
     fp = os.path.join(DATA, 'merter_foto.bin')
     foto = tg.coz(fp, o) if os.path.exists(fp) else {}
-    ESIK = float(os.environ.get('MERTER_ESIK', '0.92'))
+    ESIK = float(os.environ.get('MERTER_ESIK', '0.86'))
+    # benzerliği yüksek çıksa da fotoğraflara bakınca aynı ürün olmadığı görülenler
+    ELE = {'Vamos|https://grimelange.com.tr/reinen-erkek-100-akrilik-bisiklet-yaka-oversize-triko-siyah-kazak', 'Hector Premium|https://instagram.com/p/DcedSbjx4F4/'}
     out = []
     for t in rehber():
         x = {k: v for k, v in t.items() if k not in ('isim', 'kanal')}
@@ -178,7 +180,7 @@ def main():
             y = {k: v for k, v in y.items() if k not in ('post', 'tu')}
             if y['k'] == 'foto':
                 fr = foto.get(t['ad'] + '|' + y['u'])
-                if not fr or fr.get('b') is None or fr['b'] < ESIK:   # %100 aynı olduğu doğrulanamayanı gösterme
+                if not fr or fr.get('b') is None or fr['b'] < ESIK or (t['ad'] + '|' + y['u']) in ELE:   # %100 aynı olduğu doğrulanamayanı gösterme
                     continue
                 y.update(sf='data:image/jpeg;base64,' + fr['sf'], tf='data:image/jpeg;base64,' + fr['tf'], b=fr['b'])
             x['satan'].append(y)

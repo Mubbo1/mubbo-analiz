@@ -57,6 +57,38 @@ TOPTANCI = [
      'tel': '+90 545 820 50 50', 'wa': '905458205050', 'tg': 'quick_menn', 'kanal': 'quick_menn'},
 ]
 
+BAG = {'Habbe Originals': 'Habbee', 'Hector Premium': 'Hector Merter'}
+EK = {'Pabellon': {'tg': 'PABELLONWEAR', 'kanal': 'PABELLONWEAR'}}
+
+
+def rehber():
+    """data/merter_rehber.json (Google Haritalar puanı/yorumu, Instagram takipçisi, adres; 2 Aralık 2026) + rakip kanıtları"""
+    eski = {t['ad']: t for t in TOPTANCI}
+    out = []
+    for r in json.load(open(os.path.join(DATA, 'merter_rehber.json'))):
+        t = dict(r)
+        e = eski.get(BAG.get(r['ad'], r['ad'])) or EK.get(r['ad']) or {}
+        for k in ('isim', 'kanal', 'neden', 'tg', 'site', 'tel2'):
+            if e.get(k) and not t.get(k):
+                t[k] = e[k]
+        out.append(t)
+    return out
+
+
+BOLGE = [
+    ['Star Arena (Gülsever Sk. 24)', 'Toptan ve perakende AVM; Google\'da 1.300+ yorum'],
+    ['Merter AVM (Kasım Sk. 41-45)', 'En çok ziyaret edilen toptan AVM; 2.100+ yorum'],
+    ['Akçarşı (Nadide Cd. 15)', 'Büyük toptan çarşı; 800+ yorum'],
+    ['Merter Toptan Tekstil (Gülsever Sk. 24-26)', 'Toptan mağazaların toplandığı blok; 540+ yorum'],
+    ['Keresteciler Sitesi (Fidan / Nar / Karadal Sk.)', 'Kot ve pantolon imalatçıları burada yoğun'],
+    ['VIP Çarşısı ve Merterium Çarşısı (Nar Sk.)', 'Erkek giyim showroomları'],
+    ['Savaş Caddesi 35–39', 'WE11, Marrakech ve Vamos yan yana'],
+    ['Güngören Sanayi Mahallesi', 'Merter\'in hemen yanı; erkek ayakkabı üreticileri burada (Trust, Sigotto, Divino, Selçuk Kundura)'],
+    ['Gedikpaşa (Fatih)', 'İstanbul\'un asıl ayakkabı toptan bölgesi; Merter\'den metro/tramvayla 20 dk'],
+    ['Aymakoop Ayakkabıcılar Sitesi (İkitelli)', 'Yüzlerce ayakkabı üreticisi tek yerde; klasik ve bot için en geniş seçenek'],
+]
+
+
 IPUCU = [
     'Saatler: hafta içi 08.00–19.00, cumartesi 08.00–13.00, pazar kapalı. Yeni mal sabah gelir; 09.00\'dan önce git.',
     'Çoğu yer seri satar (4\'lü ya da 5–6\'lı beden serisi). Tek beden alıp alamayacağını sor.',
@@ -65,8 +97,9 @@ IPUCU = [
     'İlk alışta az al: kumaş, dikiş, fermuarı elle kontrol et. İade/değişim şartını yazılı iste.',
     'WE11 ve Marrakech aynı binada (Savaş Cad. 39); Giesto ve Antioch da yürüme mesafesinde.',
 ]
-AYAKKABI = ('Rakiplerin ayakkabıları için kesin bir toptancı bulamadım. Tek sağlam iz Giesto: Ferell Moda\'nın triko ayakkabıları '
-            '"Giesto" adıyla satılıyor. Vamos da ayakkabı satıyor. Telegram toptancılarının hiçbiri ayakkabı paylaşmıyor.')
+AYAKKABI = ('Rakiplerin ayakkabılarını hangi toptancıdan aldığını fotoğraf ya da ürün adıyla kesinleştiremedim; tek sağlam iz Giesto '
+            '(Ferell Moda\'nın triko ayakkabıları "Giesto" adıyla satılıyor). Erkek ayakkabı üreticileri Merter\'in hemen yanındaki '
+            'Güngören Sanayi Mahallesi\'nde toplanmış; daha geniş seçenek için Gedikpaşa ve İkitelli\'deki Aymakoop Ayakkabıcılar Sitesi var.')
 
 
 def kucuk(b64, px=200, q=62):
@@ -105,7 +138,7 @@ def main():
             except ValueError:
                 pass
     out = []
-    for t in TOPTANCI:
+    for t in rehber():
         x = {k: v for k, v in t.items() if k not in ('isim', 'kanal')}
         kim = collections.Counter(); ornek = []
         if t.get('isim'):
@@ -136,10 +169,11 @@ def main():
             x['son'] = son[t['kanal']][:10]; x['adet'] = adet[t['kanal']]
             if fiyat[t['kanal']]:
                 x['fiyat'] = [min(fiyat[t['kanal']]), max(fiyat[t['kanal']])]
+        x.setdefault('kanit', 'yok')
         x['kim'] = kim.most_common()
         x['ornek'] = ornek
         out.append(x)
-    veri = {'tarih': (dt.datetime.now(dt.timezone.utc).replace(tzinfo=None) + dt.timedelta(hours=3)).date().isoformat(), 'toptanci': out, 'ipucu': IPUCU, 'ayakkabi': AYAKKABI}
+    veri = {'tarih': (dt.datetime.now(dt.timezone.utc).replace(tzinfo=None) + dt.timedelta(hours=3)).date().isoformat(), 'toptanci': out, 'ipucu': IPUCU, 'ayakkabi': AYAKKABI, 'bolge': BOLGE}
     open(os.path.join(DATA, 'merter.bin'), 'wb').write(tg.sifrele(veri, o))
     for x in out:
         print(x['ad'], x.get('kanit'), x['kim'][:6], len(x['ornek']))

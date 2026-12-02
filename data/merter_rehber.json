@@ -105,7 +105,9 @@
   "puan": 4.4,
   "yorum": 30,
   "konum": "Merter",
-  "not": "Harita kaydında kadın giyim olarak da geçiyor; erkek serisini sor."
+  "not": "Harita kaydında kadın giyim olarak da geçiyor; erkek serisini sor.",
+  "ig": "hackerdenim_wholesale",
+  "igk": 14700
  },
  {
   "ad": "Zeus Jeans",
@@ -163,7 +165,9 @@
   "tel": "0532 739 22 57",
   "puan": 3.7,
   "yorum": 6,
-  "konum": "Merter"
+  "konum": "Merter",
+  "ig": "serserijeans",
+  "igk": 1200
  },
  {
   "ad": "Zirav",
@@ -176,7 +180,9 @@
   "tel": "0554 957 74 02",
   "puan": 5.0,
   "yorum": 3,
-  "konum": "Merter"
+  "konum": "Merter",
+  "ig": "zirav_pantolon_yelek",
+  "igk": 607
  },
  {
   "ad": "Hawkking",
@@ -592,7 +598,9 @@
   "wa": "905060254766",
   "puan": 4.6,
   "yorum": 12,
-  "konum": "Merter"
+  "konum": "Merter",
+  "ig": "rgermenonline",
+  "igk": 3400
  },
  {
   "ad": "TMB Clothing",
@@ -604,19 +612,24 @@
   "adres": "Nar Sk. No:131, Merter",
   "puan": 4.4,
   "yorum": 53,
-  "konum": "Merter"
+  "konum": "Merter",
+  "ig": "tmbclothing",
+  "igk": 97600
  },
  {
   "ad": "FBI Mağazacılık",
   "tur": [
-   "ust"
+   "ust",
+   "pantolon"
   ],
-  "ne": "Erkek giyim",
+  "ne": "Erkek giyim ve kot (FBI Jeans)",
   "adres": "Fatih Cad. Selvi Sk. No:4, Merter",
   "tel": "(0212) 643 34 34",
   "puan": 5.0,
   "yorum": 12,
-  "konum": "Merter"
+  "konum": "Merter",
+  "ig": "fbijeanscomtr",
+  "igk": 12500
  },
  {
   "ad": "Voltaj Erkek Giyim",
@@ -629,7 +642,9 @@
   "puan": 4.9,
   "yorum": 50,
   "konum": "Merter",
-  "not": "Voltaj takip ettiğin rakiplerden biri; Merter'de toptan mağazası var."
+  "not": "Voltaj takip ettiğin rakiplerden biri; Merter'de toptan mağazası var.",
+  "ig": "voltajerkekgiyim",
+  "igk": 8200
  },
  {
   "ad": "Madmext (Merter)",
@@ -643,7 +658,9 @@
   "puan": 2.7,
   "yorum": 7,
   "konum": "Merter",
-  "not": "Madmext rakip listende; bu kendi mağazası."
+  "not": "Madmext rakip listende; bu kendi mağazası.",
+  "ig": "madmext",
+  "igk": 143500
  },
  {
   "ad": "IG Sports",
@@ -660,18 +677,6 @@
   "konum": "Merter"
  },
  {
-  "ad": "MFW Meltek Fashion World",
-  "tur": [
-   "ust"
-  ],
-  "ne": "Erkek giyim",
-  "adres": "Kayacık Sk. No:10 Kat:4 No:404, Merter",
-  "tel": "(0212) 644 13 36",
-  "puan": 5.0,
-  "yorum": 3,
-  "konum": "Merter"
- },
- {
   "ad": "Moda Days",
   "tur": [
    "ust"
@@ -681,7 +686,9 @@
   "tel": "0533 088 45 03",
   "puan": 5.0,
   "yorum": 4,
-  "konum": "Merter"
+  "konum": "Merter",
+  "ig": "modadayscom",
+  "igk": 602
  },
  {
   "ad": "Better Life",
@@ -693,7 +700,9 @@
   "tel": "0530 240 50 05",
   "puan": 4.3,
   "yorum": 8,
-  "konum": "Merter"
+  "konum": "Merter",
+  "ig": "betterlifemerter",
+  "igk": 5867
  },
  {
   "ad": "M.E.G Menswear",
@@ -704,7 +713,9 @@
   "adres": "Merter AVM, Kasım Sk. No:41/45 Mağaza 72",
   "tel": "0537 282 51 65",
   "yorum": 0,
-  "konum": "Merter"
+  "konum": "Merter",
+  "ig": "meg.merter",
+  "igk": 2385
  },
  {
   "ad": "Goong Man Fashion",
@@ -715,18 +726,23 @@
   "adres": "VIP Çarşısı, Nar Sk. No:65/6, Merter",
   "tel": "0555 064 66 64",
   "yorum": 0,
-  "konum": "Merter"
+  "konum": "Merter",
+  "ig": "goong.wholesale",
+  "igk": 5201
  },
  {
   "ad": "Blackmood",
   "tur": [
+   "dis",
    "ust"
   ],
-  "ne": "Erkek giyim",
+  "ne": "Erkek mont ve dış giyim",
   "adres": "VIP Çarşı No:65 İç Kapı:29/A, Merter",
   "tel": "0533 665 32 47",
   "yorum": 0,
-  "konum": "Merter"
+  "konum": "Merter",
+  "ig": "blackmood_turkey",
+  "igk": 12000
  },
  {
   "ad": "LOSSO",
@@ -750,7 +766,8 @@
   "tel": "(0212) 511 86 48",
   "puan": 5.0,
   "yorum": 2,
-  "konum": "Merter"
+  "konum": "Merter",
+  "not": "Facebook'ta 5 bin takipçili gömlek imalatçısı; Instagram hesabı bulunamadı."
  },
  {
   "ad": "İnci Gömlek",
@@ -836,11 +853,13 @@
    "pantolon"
   ],
   "ne": "Premium kumaş pantolon, tencel ceket, trençkot",
-  "adres": "Metropol Center No:31B, Gen. Ali Rıza Gürcan Cd., Güngören",
+  "adres": "Antioch Wholesale Showroom, Çınar Sk. No:29/A, Merter",
   "tel": "0530 931 10 20",
   "wa": "905359769292",
   "konum": "Merter",
-  "not": "Adres perakende mağazası; toptan için WhatsApp'tan sor."
+  "not": "Toptan showroom Merter'de; perakende mağazası Metropol Center'da.",
+  "ig": "antioch.men",
+  "igk": 15000
  },
  {
   "ad": "MODEXL",
@@ -853,7 +872,9 @@
   "tel": "0530 238 64 09",
   "puan": 4.2,
   "yorum": 6,
-  "konum": "Merter"
+  "konum": "Merter",
+  "ig": "modexl.official",
+  "igk": 6324
  },
  {
   "ad": "Oscarman",
@@ -865,7 +886,9 @@
   "tel": "0531 738 92 18",
   "puan": 5.0,
   "yorum": 2,
-  "konum": "Merter"
+  "konum": "Merter",
+  "ig": "oscarmanofficial",
+  "igk": 52000
  },
  {
   "ad": "Zayfa",
@@ -893,7 +916,8 @@
   "tel": "0532 175 52 22",
   "puan": 5.0,
   "yorum": 4,
-  "konum": "Merter"
+  "konum": "Merter",
+  "ig": "kurtulus_export"
  },
  {
   "ad": "ACR Export",
@@ -1000,18 +1024,6 @@
   "konum": "Merter"
  },
  {
-  "ad": "Buğra Ayakkabı",
-  "tur": [
-   "ayakkabi"
-  ],
-  "ne": "Ayakkabı imalatı (20+ yıl)",
-  "adres": "Fatih Cad. Zakkum Sk. No:16/B, Merter",
-  "tel": "(0212) 637 56 60",
-  "puan": 5.0,
-  "yorum": 4,
-  "konum": "Merter"
- },
- {
   "ad": "Hüseyinler Ayakkabı",
   "tur": [
    "ayakkabi"
@@ -1099,7 +1111,9 @@
   "puan": 4.9,
   "yorum": 122,
   "konum": "Gedikpaşa",
-  "not": "Gedikpaşa'da; en çok yorum alan ayakkabı toptancısı."
+  "not": "Gedikpaşa'da; en çok yorum alan ayakkabı toptancısı.",
+  "ig": "toptancimburada",
+  "igk": 11000
  },
  {
   "ad": "Yavuzlar Ayakkabıcılık",
@@ -1111,7 +1125,9 @@
   "tel": "(0212) 516 69 69",
   "puan": 4.7,
   "yorum": 18,
-  "konum": "Gedikpaşa"
+  "konum": "Gedikpaşa",
+  "ig": "ayakkabingo",
+  "igk": 1450
  },
  {
   "ad": "Aymakoop Ayakkabıcılar Sitesi",

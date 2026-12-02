@@ -24,8 +24,32 @@ def getir(url, accept='text/html,*/*'):
         return r.read()
 
 
+FIYAT = {}   # link -> satış fiyatı (sayfada yazıyorsa)
+
+
+def sayfa_fiyati(h):
+    """Ürün sayfasındaki satış fiyatı: önce yapısal veri (JSON-LD / meta), yoksa boş."""
+    for rx in (r'(?:product:price:amount|og:price:amount)"[^>]*content="([\d.,]+)"', r'content="([\d.,]+)"[^>]*(?:product:price:amount|og:price:amount)',
+               r'"@type"\s*:\s*"Offer"[^}]*?"price"\s*:\s*"?([\d.,]+)', r'"price"\s*:\s*"?([\d.,]+)"?\s*,\s*"priceCurrency"\s*:\s*"TRY"',
+               r'"priceCurrency"\s*:\s*"TRY"\s*,\s*"price"\s*:\s*"?([\d.,]+)', r'itemprop="price"[^>]*content="([\d.,]+)"'):
+        m = re.search(rx, h)
+        if m:
+            v = m.group(1)
+            if ',' in v and '.' in v:
+                v = v.replace('.', '').replace(',', '.') if v.rfind(',') > v.rfind('.') else v.replace(',', '')
+            elif ',' in v:
+                v = v.replace(',', '.') if len(v.split(',')[1]) == 2 else v.replace(',', '')
+            try:
+                f = float(v)
+                if 50 <= f <= 50000:
+                    return round(f, 2)
+            except ValueError:
+                pass
+    return None
+
+
 def satici_gorselleri(u):
-    """Satan firmanın ürün sayfasından fotoğraf adresleri."""
+    """Satan firmanın ürün sayfasından fotoğraf adresleri (fiyat da FIYAT'a yazılır)."""
     m = re.search(r'instagram\.com/(?:[^/]+/)?(p|reel)/([A-Za-z0-9_-]+)', u)
     try:
         if m:
@@ -35,6 +59,7 @@ def satici_gorselleri(u):
         if 'instagram.com' in u:
             return []
         h = getir(u).decode('utf-8', 'ignore')
+        FIYAT[u] = sayfa_fiyati(h)
         l = re.findall(r'<meta[^>]+(?:property|name)="(?:og:image|twitter:image)(?::secure_url)?"[^>]+content="([^"]+)"', h)
         l += re.findall(r'<meta[^>]+content="([^"]+)"[^>]+(?:property|name)="(?:og:image|twitter:image)"', h)
         l += re.findall(r'"image"\s*:\s*\[?\s*"(https?:[^"]+)"', h)
@@ -153,7 +178,8 @@ def main():
             bs = float(s[:nsayfa].max()) if nsayfa else None   # linkin açtığı sayfadaki fotoğrafın benzerliği
             if nsayfa:   # sayfa açılabildiyse gösterilen fotoğraf da sayfadan olsun (link neyi açıyorsa o)
                 i, j = np.unravel_index(np.argmax(s[:nsayfa]), s[:nsayfa].shape)
-            sonuc[anahtar] = {'b': round(b, 3), 'bs': round(bs, 3) if bs is not None else None,
+            fy = sayfa.get(x['u'], {}).get('fiyat') or FIYAT.get(x['u'])
+            sonuc[anahtar] = {'b': round(b, 3), 'bs': round(bs, 3) if bs is not None else None, 'fy': fy,
                               'sf': tg.thumb_b64(ims[i], 240, 68), 'tf': tg.thumb_b64(topt[x['post']][j], 240, 68)}
             print(f'{t:16} {x["s"][:28]:28} {b:.3f}')
     open(os.path.join(DATA, 'merter_foto.bin'), 'wb').write(tg.sifrele(sonuc, o))

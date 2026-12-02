@@ -87,10 +87,38 @@ def urun_sayfasi(u):
 def temiz_link(u):
     from urllib.parse import urlparse
     p = urlparse(u)
+    if 'instagram.com' in p.netloc:   # takip parametreleri olmadan gönderi linki
+        m = re.search(r'/(p|reel)/([A-Za-z0-9_-]+)', p.path)
+        return f'https://www.instagram.com/{m.group(1)}/{m.group(2)}/' if m else u
     if 'trendyol.com' in p.netloc:   # yabancı dil öneki ve takip parametreleri olmadan Türkçe ürün sayfası
         yol = re.sub(r'^/(en|bg|ro|de|ar|ru|az)/', '/', p.path)
         return 'https://www.trendyol.com' + yol
     return u
+
+
+def urun_kimlikleri(o):
+    """Telegram gönderisi -> Kâr analizindeki ürün kimliği (aynı ürünün 3 dakika içindeki gönderileri tek ürün,
+    tg_grupla'nın birleştirdiği tekrar/renk gönderileri de ana ürüne bağlanır; Kâr analizi fiyatı bu kimlikle saklar)."""
+    from datetime import datetime
+    posts = []
+    for f in json.load(open(os.path.join(DATA, 'tg_parcalar.json'))):
+        posts += tg.coz(os.path.join(DATA, 'tg', f[:-5] + '.bin'), o)
+    posts = list({(p['kanal'], p['id']): p for p in posts}.values())
+    zt = lambda p: datetime.fromisoformat(p['tarih']).timestamp() if p.get('tarih') else 0
+    posts.sort(key=lambda p: (p['kanal'], p['id']))
+    gr = []
+    for p in posts:
+        if gr and gr[-1][-1]['kanal'] == p['kanal'] and abs(zt(p) - zt(gr[-1][-1])) <= 180:
+            gr[-1].append(p)
+        else:
+            gr.append([p])
+    ana = {r['id']: r.get('grup') or r['id'] for r in tg.coz(os.path.join(DATA, 'tg_liste.bin'), o)}
+    out = {}
+    for g in gr:
+        gid = g[0]['kanal'] + '-' + str(g[0]['id'])
+        for p in g:
+            out[f"{p['kanal']}/{p['id']}"] = ana.get(gid, gid)
+    return out
 
 
 def rehber():
@@ -175,9 +203,10 @@ def main():
     ESIK = float(os.environ.get('MERTER_ESIK', '0.86'))
     sp = os.path.join(DATA, 'merter_sayfa.bin')
     sayfa = tg.coz(sp, o) if os.path.exists(sp) else {}
+    UK = urun_kimlikleri(o)
     # benzerliği yüksek çıksa da fotoğraflara bakınca aynı ürün olmadığı görülenler
     ELE_SATICI = {('Quik-Max', 'uygunstil.com'), ('Quik-Max', 'mariamknitwear.shop'), ('Quik-Max', 'se.dhgate.com'), ('Quik-Max', 'kr.dhgate.com'),
-                  ('Quik-Max', 'idefix.com'), ('Quik-Max', 'levella-boutique.com'), ('QUICKMEN', 'lcw.com')}
+                  ('Quik-Max', 'idefix.com'), ('Quik-Max', 'levella-boutique.com'), ('QUICKMEN', 'lcw.com'), ('Hector Premium', '@brand_shop_er')}
     ELE = {'Vamos|https://grimelange.com.tr/reinen-erkek-100-akrilik-bisiklet-yaka-oversize-triko-siyah-kazak', 'Hector Premium|https://instagram.com/p/DcedSbjx4F4/', 'Hawkking|https://vellaro.com.tr/urun/orgu-polo-triko/?attribute_pa_renk=ekru'}
     out = []
     for t in rehber():
@@ -213,6 +242,7 @@ def main():
                 x['fiyat'] = [min(fiyat[t['kanal']]), max(fiyat[t['kanal']])]
         x['satan'] = []; tfo = {}
         for y in satici.get(t['ad'], []):
+            post_ = y.get('post')
             y = {k: v for k, v in y.items() if k not in ('post', 'tu')}
             if y['k'] == 'foto':
                 fr = foto.get(t['ad'] + '|' + y['u'])
@@ -235,6 +265,10 @@ def main():
                 if fr['tf'] not in tfo:          # aynı toptancı fotoğrafı bir kez saklanır, satırlar sırasını tutar
                     tfo[fr['tf']] = len(tfo)
                 y.update(sf='data:image/jpeg;base64,' + fr['sf'], ti=tfo[fr['tf']], b=fr['b'])
+                if fr.get('fy'):
+                    y['f'] = fr['fy']             # rakibin satış fiyatı (linkin açtığı sayfadan)
+                if UK.get(post_):
+                    y['uid'] = UK[post_]          # Kâr analizindeki aynı ürün (toptan fiyatı oradan gelir)
             x['satan'].append(y)
         x['tfo'] = ['data:image/jpeg;base64,' + k for k in tfo]
         x.setdefault('kanit', 'yok')

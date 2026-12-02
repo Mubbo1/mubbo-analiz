@@ -1,0 +1,30 @@
+name: Merter toptancı-satıcı fotoğrafları
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: depo-yaz
+  cancel-in-progress: false
+jobs:
+  foto:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet cryptography pillow numpy onnxruntime
+      - name: Fotoğrafları karşılaştır
+        env:
+          MUBBO_SIFRE: ${{ secrets.MUBBO_SIFRE }}
+        run: |
+          python3 scripts/merter_foto.py
+          python3 scripts/merter.py
+      - name: Kaydet
+        run: |
+          git config user.name "mubbo-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/merter_foto.bin data/merter.bin
+          git diff --cached --quiet && exit 0
+          git commit -m "Merter: toptancı-satıcı fotoğrafları karşılaştırıldı"
+          for i in 1 2 3; do git pull --rebase -X theirs && git push && exit 0; sleep 5; done
+          exit 1

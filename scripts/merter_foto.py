@@ -1,0 +1,123 @@
+#!/usr/bin/env python3
+"""Merter rehberi: "bu toptancının ürününü satan firmalar" satırlarına iki fotoğraf ekler ve aynılığı ölçer.
+
+Her satırda toptancının fotoğrafı (Telegram paylaşımı ya da toptancı sitesi) ile satan firmanın ürün sayfasındaki
+fotoğraf (Instagram gönderisi, site, Trendyol, Hepsiburada) karşılaştırılır. Görüntü benzerliği (sitedeki fotoğrafla
+aramayla aynı model) data/merter_foto.bin içine yazılır; merter.py yalnız çok yüksek benzerlikteki satırları gösterir.
+
+Kullanım: MUBBO_SIFRE=... python3 scripts/merter_foto.py   (GitHub Actions'ta çalışır; siteler oradan açılır)
+"""
+import concurrent.futures as cf, html, io, json, os, re, sys, glob, urllib.request
+import numpy as np
+from PIL import Image
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import tg_eslestir as tg
+import gomme
+
+DATA = tg.DATA
+UA = gomme.UA
+
+
+def getir(url, accept='text/html,*/*'):
+    req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept': accept, 'Accept-Language': 'tr-TR,tr;q=0.9'})
+    with urllib.request.urlopen(req, timeout=25) as r:
+        return r.read()
+
+
+def satici_gorselleri(u):
+    """Satan firmanın ürün sayfasından fotoğraf adresleri."""
+    m = re.search(r'instagram\.com/(?:[^/]+/)?(p|reel)/([A-Za-z0-9_-]+)', u)
+    try:
+        if m:
+            h = getir(f'https://www.instagram.com/{m.group(1)}/{m.group(2)}/embed/captioned/').decode('utf-8', 'ignore')
+            l = re.findall(r'class="EmbeddedMediaImage"[^>]*src="([^"]+)"', h) + re.findall(r'"display_url"\s*:\s*"([^"]+)"', h)
+            return [html.unescape(x).replace('\\/', '/').replace('\\u0026', '&') for x in l][:3]
+        if 'instagram.com' in u:
+            return []
+        h = getir(u).decode('utf-8', 'ignore')
+        l = re.findall(r'<meta[^>]+(?:property|name)="(?:og:image|twitter:image)(?::secure_url)?"[^>]+content="([^"]+)"', h)
+        l += re.findall(r'<meta[^>]+content="([^"]+)"[^>]+(?:property|name)="(?:og:image|twitter:image)"', h)
+        l += re.findall(r'"image"\s*:\s*\[?\s*"(https?:[^"]+)"', h)
+        out = []
+        for x in l:
+            x = html.unescape(x).replace('\\/', '/')
+            if x.startswith('//'):
+                x = 'https:' + x
+            if x not in out and not x.endswith('.svg'):
+                out.append(x)
+        return out[:4]
+    except Exception as e:
+        print('  sayfa açılamadı', u[:70], type(e).__name__)
+        return []
+
+
+def resim(veri):
+    try:
+        return Image.open(io.BytesIO(veri)).convert('RGB')
+    except Exception:
+        return None
+
+
+def resim_url(u):
+    try:
+        return resim(getir(u, 'image/*'))
+    except Exception:
+        return None
+
+
+def main():
+    o = tg.ozel_anahtar()
+    d = json.load(open(os.path.join(DATA, 'merter_satici.json')))
+    satirlar = [(t, x) for t, v in d.items() for x in v if x.get('k') == 'foto' and x.get('post')]
+    # toptancı fotoğrafları
+    lazim = {x['post'] for _, x in satirlar}
+    topt = {}
+    for f in glob.glob(os.path.join(DATA, 'tg', '*.bin')):
+        for p in tg.coz(f, o):
+            k = f"{p['kanal']}/{p['id']}"
+            if k in lazim and k not in topt:
+                topt[k] = [tg.img(b) for b in p['fotolar'][:4]]
+    for _, x in satirlar:
+        if x.get('tu') and x['post'] not in topt:
+            im = resim_url(x['tu'])
+            topt[x['post']] = [im] if im else []
+    print('toptancı fotoğrafı bulunan gönderi:', sum(1 for v in topt.values() if v), '/', len(lazim))
+    m = gomme.Model()
+
+    def vek(ims):
+        return m([gomme.on_isle(_jpeg(i)) for i in ims]).astype(np.float32) / 127.0
+
+    tvek = {k: vek(v) for k, v in topt.items() if v}
+
+    def is_(tx):
+        t, x = tx
+        urls = satici_gorselleri(x['u'])
+        ims = [i for i in (resim_url(u) for u in urls) if i is not None]
+        return t, x, ims
+
+    sonuc = {}
+    with cf.ThreadPoolExecutor(12) as ex:
+        for t, x, ims in ex.map(is_, satirlar):
+            anahtar = t + '|' + x['u']
+            tv = tvek.get(x['post'])
+            if not ims or tv is None:
+                sonuc[anahtar] = {'b': None}
+                print(f'{t:16} {x["s"][:28]:28} foto yok')
+                continue
+            sv = vek(ims)
+            s = sv @ tv.T
+            i, j = np.unravel_index(np.argmax(s), s.shape)
+            b = float(s[i, j])
+            sonuc[anahtar] = {'b': round(b, 3), 'sf': tg.thumb_b64(ims[i], 240, 68), 'tf': tg.thumb_b64(topt[x['post']][j], 240, 68)}
+            print(f'{t:16} {x["s"][:28]:28} {b:.3f}')
+    open(os.path.join(DATA, 'merter_foto.bin'), 'wb').write(tg.sifrele(sonuc, o))
+    bs = sorted(v['b'] for v in sonuc.values() if v['b'] is not None)
+    print('fotoğrafı alınan:', len(bs), '/', len(sonuc), ' benzerlik dağılımı:', [round(bs[int(q * (len(bs) - 1))], 3) for q in (0, .25, .5, .75, 1)] if bs else '-')
+
+
+def _jpeg(im):
+    b = io.BytesIO(); im.save(b, 'JPEG', quality=90); return b.getvalue()
+
+
+if __name__ == '__main__':
+    main()

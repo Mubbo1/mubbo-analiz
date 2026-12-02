@@ -26,6 +26,16 @@ def topla(o):
         for x in (r.get('ayni') or []) + (r.get('benzer') or [])[:4]:
             if isinstance(x, dict) and x.get('link'):
                 L.setdefault(x['link'], 'kar:' + r['id'])
+    # her rakip kataloğundan rastgele 8 ürün (sitenin geri kalanındaki ürün linkleri bunlardan gelir)
+    import glob, random
+    random.seed(7)
+    for f in glob.glob(os.path.join(tg.DATA, 'katalog', '*.bin')):
+        try:
+            rows = [r for r in tg.coz(f, o) if r.get('l')]
+        except Exception:
+            continue
+        for r in random.sample(rows, min(8, len(rows))):
+            L.setdefault(r['l'], 'katalog:' + os.path.basename(f)[:-4])
     return L
 
 

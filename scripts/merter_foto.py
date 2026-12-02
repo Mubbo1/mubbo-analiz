@@ -121,14 +121,15 @@ def main():
         t, x = tx
         urls = satici_gorselleri(x['u'])
         ims = [i for i in (resim_url(u) for u in urls) if i is not None]
+        nsayfa = len(ims)                 # ilk nsayfa resim linkin açtığı sayfadan, sonuncusu Google Lens küçük resmi
         li = lens_resmi(x)
         if li is not None:
             ims.append(li)
-        return t, x, ims
+        return t, x, ims, nsayfa
 
     sonuc = {}
     with cf.ThreadPoolExecutor(12) as ex:
-        for t, x, ims in ex.map(is_, satirlar):
+        for t, x, ims, nsayfa in ex.map(is_, satirlar):
             anahtar = t + '|' + x['u']
             tv = tvek.get(x['post'])
             if not ims or tv is None:
@@ -139,7 +140,11 @@ def main():
             s = sv @ tv.T
             i, j = np.unravel_index(np.argmax(s), s.shape)
             b = float(s[i, j])
-            sonuc[anahtar] = {'b': round(b, 3), 'sf': tg.thumb_b64(ims[i], 240, 68), 'tf': tg.thumb_b64(topt[x['post']][j], 240, 68)}
+            bs = float(s[:nsayfa].max()) if nsayfa else None   # linkin açtığı sayfadaki fotoğrafın benzerliği
+            if nsayfa:   # sayfa açılabildiyse gösterilen fotoğraf da sayfadan olsun (link neyi açıyorsa o)
+                i, j = np.unravel_index(np.argmax(s[:nsayfa]), s[:nsayfa].shape)
+            sonuc[anahtar] = {'b': round(b, 3), 'bs': round(bs, 3) if bs is not None else None,
+                              'sf': tg.thumb_b64(ims[i], 240, 68), 'tf': tg.thumb_b64(topt[x['post']][j], 240, 68)}
             print(f'{t:16} {x["s"][:28]:28} {b:.3f}')
     open(os.path.join(DATA, 'merter_foto.bin'), 'wb').write(tg.sifrele(sonuc, o))
     bs = sorted(v['b'] for v in sonuc.values() if v['b'] is not None)

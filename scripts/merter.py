@@ -61,6 +61,38 @@ BAG = {'Habbe Originals': 'Habbee', 'Hector Premium': 'Hector Merter'}
 EK = {'Pabellon': {'tg': 'PABELLONWEAR', 'kanal': 'PABELLONWEAR'}}
 
 
+PAZAR = re.compile(r'(trendyol|hepsiburada|pttavm|ciceksepeti|idefix|instagram|tiktok|boyner|lcw)\.com')
+YABANCI_SITE = re.compile(r'\.(de|fr|es|it|nl|uk|ua|ru|kr|au|nz)(/|$)|umoleu|aboutyou|dhgate')
+
+
+def urun_sayfasi(u):
+    """Link tek bir ürünü mü açıyor? Ana sayfa, kategori, koleksiyon, liste ya da mağaza sayfası değil."""
+    from urllib.parse import urlparse
+    p = urlparse(u); yol = p.path.strip('/')
+    if YABANCI_SITE.search(p.netloc + '/'):
+        return False
+    if not yol or '/' not in yol and not re.search(r'[-_]', yol) and 'instagram' not in p.netloc:
+        return False
+    if re.search(r'(^|/)(collections|category|kategori|liste|cok-satanlar|dis-giyim|kumas-pantolon)(/|$)|urunler\.php|-c-\d+|xc-\d+', yol):
+        return False
+    if 'instagram.com' in p.netloc and not re.search(r'(^|/)(p|reel)/', yol):
+        return False
+    if 'trendyol.com' in p.netloc and not re.search(r'-p-\d+', yol):
+        return False
+    if 'hepsiburada.com' in p.netloc and not re.search(r'-pm?-[A-Z0-9]+', yol):
+        return False
+    return True
+
+
+def temiz_link(u):
+    from urllib.parse import urlparse
+    p = urlparse(u)
+    if 'trendyol.com' in p.netloc:   # yabancı dil öneki ve takip parametreleri olmadan Türkçe ürün sayfası
+        yol = re.sub(r'^/(en|bg|ro|de|ar|ru|az)/', '/', p.path)
+        return 'https://www.trendyol.com' + yol
+    return u
+
+
 def rehber():
     """data/merter_rehber.json (Google Haritalar puanı/yorumu, Instagram takipçisi, adres; 2 Aralık 2026) + rakip kanıtları"""
     eski = {t['ad']: t for t in TOPTANCI}
@@ -184,6 +216,13 @@ def main():
                 fr = foto.get(t['ad'] + '|' + y['u'])
                 if not fr or fr.get('b') is None or fr['b'] < ESIK or (t['ad'] + '|' + y['u']) in ELE or (t['ad'], y['s']) in ELE_SATICI:   # %100 aynı olduğu doğrulanamayanı gösterme
                     continue
+                if not urun_sayfasi(y['u']):      # ana sayfa / kategori / liste linki: başka ürünlere götürür
+                    continue
+                if not PAZAR.search(y['u']) and (fr.get('bs') is None or fr['bs'] < ESIK):
+                    continue                      # kendi sitesi: linkin açtığı sayfadaki fotoğraf da aynı ürün olmalı
+                y['u'] = temiz_link(y['u'])
+                if y['tip'] == 'trendyol' and len(y['s']) <= 5:   # adı bozuk okunduysa linkteki mağaza adından al
+                    y['s'] = y['u'].split('trendyol.com/')[1].split('/')[0].replace('-', ' ').title()
                 if fr['tf'] not in tfo:          # aynı toptancı fotoğrafı bir kez saklanır, satırlar sırasını tutar
                     tfo[fr['tf']] = len(tfo)
                 y.update(sf='data:image/jpeg;base64,' + fr['sf'], ti=tfo[fr['tf']], b=fr['b'])

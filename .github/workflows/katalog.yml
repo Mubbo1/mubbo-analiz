@@ -38,6 +38,7 @@ jobs:
           MUBBO_SIFRE: ${{ secrets.MUBBO_SIFRE }}
         run: |
           python3 scripts/site_paket.py katalog || true
+          python3 scripts/merter.py || true
           # tek marka için elle çalıştırılınca günlük geçmişe işlenmez (o günün tam taramasını bozmasın)
           if [ -z "${{ github.event.inputs.markalar }}" ]; then python3 scripts/gecmis.py || true; fi
       - name: Kaydet
@@ -46,6 +47,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/katalog data/katalog_durum.json data/kimg_var.json data/kur_*.json
           [ -f data/katalog_site.bin ] && git add data/katalog_site.bin
+          [ -f data/merter.bin ] && git add data/merter.bin
           [ -f data/satis_toplu.bin ] && git add data/satis_toplu.bin
           [ -d data/gecmis ] && git add data/gecmis data/degisim.bin
           [ -d data/satis ] && git add data/satis

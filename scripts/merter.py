@@ -50,7 +50,7 @@ TOPTANCI = [
      'neden': "Lazzy Shoes & Wear'in birkaç ürünü ve Ketench'in oversize sweat'i Quik-Max'in aynı çekim fotoğraflarıyla satılıyor.",
      'tg': 'quiikmaxx', 'kanal': 'quiikmaxx'},
     {'k': 'hector', 'ad': 'Hector Merter', 'tur': ['ust', 'pantolon'], 'ne': 'Triko kazak, polo yaka, kumaş pantolon',
-     'neden': 'Merter\'de; ürünleri Ketench\'in trikolarına çok benziyor ama aynı ürün olduğu kesinleşmedi.',
+     'neden': 'Fotoğrafları Google görsel aramada onlarca butik sitesi, Trendyol ve Hepsiburada mağazasında birebir aynı çıkıyor; triko ve gömlek yaka kazakta en çok dağıtılan toptancılardan.',
      'tel': '+90 551 658 06 44', 'wa': '905516580644', 'tel2': '+90 530 726 16 44', 'ig': 'hectormerter', 'tg': 'hectormerter', 'kanal': 'hectormerter'},
     {'k': 'quickmen', 'ad': 'QUICKMEN', 'tur': ['ust'], 'ne': 'Selanik gömlek, süet gömlek, ceket',
      'neden': 'Merter\'de mağazaları var, 5\'li seri (S–XXL) satıyor. Rakiplerde aynı ürününe rastlamadım.',
@@ -137,6 +137,7 @@ def main():
                 fiyat[u['kanal']].append(int(v.replace('.', '')))
             except ValueError:
                 pass
+    satici = json.load(open(os.path.join(DATA, 'merter_satici.json'))) if os.path.exists(os.path.join(DATA, 'merter_satici.json')) else {}
     out = []
     for t in rehber():
         x = {k: v for k, v in t.items() if k not in ('isim', 'kanal')}
@@ -169,6 +170,7 @@ def main():
             x['son'] = son[t['kanal']][:10]; x['adet'] = adet[t['kanal']]
             if fiyat[t['kanal']]:
                 x['fiyat'] = [min(fiyat[t['kanal']]), max(fiyat[t['kanal']])]
+        x['satan'] = satici.get(t['ad'], [])
         x.setdefault('kanit', 'yok')
         x['kim'] = kim.most_common()
         x['ornek'] = ornek

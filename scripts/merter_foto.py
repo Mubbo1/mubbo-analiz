@@ -88,14 +88,16 @@ def main():
     for g in gr:
         ks = [f"{p['kanal']}/{p['id']}" for p in g]
         if any(k in lazim for k in ks):
-            ims = [tg.img(b) for p in g for b in p.get('fotolar', [])][:10]
-            for k in ks:
-                topt[k] = ims
+            for p in g:
+                k = f"{p['kanal']}/{p['id']}"
+                if k in lazim:   # önce gönderinin kendi fotoğrafları, sonra aynı ürünün diğer renkleri
+                    sira = [p] + [q for q in g if q is not p]
+                    topt[k] = [tg.img(b) for q in sira for b in q.get('fotolar', [])][:16]
     for _, x in satirlar:
         if x.get('tu') and x['post'] not in topt:
             im = resim_url(x['tu'])
             topt[x['post']] = [im] if im else []
-    print('toptancı fotoğrafı bulunan gönderi:', sum(1 for v in topt.values() if v), '/', len(lazim))
+    print('toptancı fotoğrafı bulunan gönderi:', sum(1 for k in lazim if topt.get(k)), '/', len(lazim))
     m = gomme.Model()
 
     def vek(ims):

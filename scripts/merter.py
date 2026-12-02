@@ -173,6 +173,8 @@ def main():
     fp = os.path.join(DATA, 'merter_foto.bin')
     foto = tg.coz(fp, o) if os.path.exists(fp) else {}
     ESIK = float(os.environ.get('MERTER_ESIK', '0.86'))
+    sp = os.path.join(DATA, 'merter_sayfa.bin')
+    sayfa = tg.coz(sp, o) if os.path.exists(sp) else {}
     # benzerliği yüksek çıksa da fotoğraflara bakınca aynı ürün olmadığı görülenler
     ELE_SATICI = {('Quik-Max', 'uygunstil.com'), ('Quik-Max', 'mariamknitwear.shop'), ('Quik-Max', 'se.dhgate.com'), ('Quik-Max', 'kr.dhgate.com'),
                   ('Quik-Max', 'idefix.com'), ('Quik-Max', 'levella-boutique.com'), ('QUICKMEN', 'lcw.com')}
@@ -218,8 +220,15 @@ def main():
                     continue
                 if not urun_sayfasi(y['u']):      # ana sayfa / kategori / liste linki: başka ürünlere götürür
                     continue
-                if not PAZAR.search(y['u']) and (fr.get('bs') is None or fr['bs'] < ESIK):
-                    continue                      # kendi sitesi: linkin açtığı sayfadaki fotoğraf da aynı ürün olmalı
+                if fr.get('bs') is None or fr['bs'] < ESIK:
+                    continue                      # linkin açtığı sayfadaki ürün fotoğrafı da aynı ürün olmalı
+                sy = sayfa.get(y['u'], {})
+                if sy.get('yok'):
+                    continue                      # ürün kaldırılmış / başka sayfaya yönleniyor
+                if sy.get('son'):
+                    y['u'] = sy['son']
+                    if y['tip'] == 'trendyol':    # ürün başka satıcıya taşındıysa yeni satıcının adı
+                        y['s'] = sy['son'].split('trendyol.com/')[1].split('/')[0].replace('-', ' ').title()
                 y['u'] = temiz_link(y['u'])
                 if y['tip'] == 'trendyol' and len(y['s']) <= 5:   # adı bozuk okunduysa linkteki mağaza adından al
                     y['s'] = y['u'].split('trendyol.com/')[1].split('/')[0].replace('-', ' ').title()

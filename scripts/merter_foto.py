@@ -117,12 +117,22 @@ def main():
                 return tg.img(v)
         return None
 
+    # Trendyol / Hepsiburada / Instagram sayfaları buradan açılamadığı için tarayıcıda okunan ürün fotoğrafları
+    sp = os.path.join(DATA, 'merter_sayfa.bin')
+    sayfa = tg.coz(sp, o) if os.path.exists(sp) else {}
+
     def is_(tx):
         t, x = tx
-        urls = satici_gorselleri(x['u'])
+        if x['u'] in sayfa:
+            urls = sayfa[x['u']].get('img', [])
+        else:
+            urls = satici_gorselleri(x['u'])
         ims = [i for i in (resim_url(u) for u in urls) if i is not None]
-        nsayfa = len(ims)                 # ilk nsayfa resim linkin açtığı sayfadan, sonuncusu Google Lens küçük resmi
         li = lens_resmi(x)
+        if not ims and 'instagram.com' in x['u'] and li is not None and not sayfa.get(x['u'], {}).get('yok'):
+            ims = [li]                    # Instagram gönderisinin kendi küçük resmi (Lens o gönderiden aldı)
+            li = None
+        nsayfa = len(ims)                 # ilk nsayfa resim linkin açtığı sayfadan, sonuncusu Google Lens küçük resmi
         if li is not None:
             ims.append(li)
         return t, x, ims, nsayfa

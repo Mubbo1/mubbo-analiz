@@ -42,11 +42,11 @@
 },
 "ferell": {
 "marka": "Ferell Moda",
-"urun": 830,
-"tarih": "2026-12-02",
+"urun": 837,
+"tarih": "2026-12-03",
 "durum": "ok",
-"sure": 17,
-"yeni_gorsel": 0
+"sure": 7,
+"yeni_gorsel": 4
 },
 "davidgerenzo": {
 "marka": "David Gerenzo",
@@ -369,5 +369,5 @@
 "yeni_gorsel": 36
 }
 },
-"son": "2026-12-02T21:14:02Z"
+"son": "2026-12-02T21:49:46Z"
 }

@@ -1,6 +1,11 @@
-name: Zamanlayıcı (cron-job.org)
+name: Zamanlayıcı (kendi kendini sürdürür)
+# GitHub'ın kendi zamanlayıcısı saatlerce geciktiği için: bu iş ~5 saat 45 dk açık kalır,
+# 5 dakikada bir vakti gelen işleri başlatır, bitince kendini yeniden başlatır.
+# Saatlik schedule sadece zincir koparsa yeniden başlatmak için yedek.
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '25 * * * *'
 permissions:
   actions: write
   contents: read
@@ -10,11 +15,16 @@ concurrency:
 jobs:
   calistir:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: scripts
       - run: python3 scripts/zamanlayici.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SURE_DK: '345'
+      - if: always()
+        run: gh api -X POST repos/${{ github.repository }}/actions/workflows/zamanlayici.yml/dispatches -f ref=main
         env:
           GH_TOKEN: ${{ github.token }}

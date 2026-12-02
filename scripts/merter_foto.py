@@ -71,12 +71,26 @@ def main():
     satirlar = [(t, x) for t, v in d.items() for x in v if x.get('k') == 'foto' and x.get('post')]
     # toptancı fotoğrafları
     lazim = {x['post'] for _, x in satirlar}
-    topt = {}
+    # aynı ürünün 3 dakika içindeki tüm paylaşımları (diğer renkler dahil) toptancı fotoğrafı sayılır
+    from datetime import datetime
+    posts = []
     for f in glob.glob(os.path.join(DATA, 'tg', '*.bin')):
-        for p in tg.coz(f, o):
-            k = f"{p['kanal']}/{p['id']}"
-            if k in lazim and k not in topt:
-                topt[k] = [tg.img(b) for b in p['fotolar'][:4]]
+        posts += tg.coz(f, o)
+    posts = sorted({(str(p['kanal']), str(p['id'])): p for p in posts}.values(), key=lambda p: (str(p['kanal']), int(p['id'])))
+    zt = lambda p: datetime.fromisoformat(p['tarih']).timestamp() if p.get('tarih') else 0
+    gr = []
+    for p in posts:
+        if gr and gr[-1][-1]['kanal'] == p['kanal'] and abs(zt(p) - zt(gr[-1][-1])) <= 180:
+            gr[-1].append(p)
+        else:
+            gr.append([p])
+    topt = {}
+    for g in gr:
+        ks = [f"{p['kanal']}/{p['id']}" for p in g]
+        if any(k in lazim for k in ks):
+            ims = [tg.img(b) for p in g for b in p.get('fotolar', [])][:10]
+            for k in ks:
+                topt[k] = ims
     for _, x in satirlar:
         if x.get('tu') and x['post'] not in topt:
             im = resim_url(x['tu'])

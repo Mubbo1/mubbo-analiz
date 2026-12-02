@@ -138,6 +138,9 @@ def main():
             except ValueError:
                 pass
     satici = json.load(open(os.path.join(DATA, 'merter_satici.json'))) if os.path.exists(os.path.join(DATA, 'merter_satici.json')) else {}
+    fp = os.path.join(DATA, 'merter_foto.bin')
+    foto = tg.coz(fp, o) if os.path.exists(fp) else {}
+    ESIK = float(os.environ.get('MERTER_ESIK', '0.92'))
     out = []
     for t in rehber():
         x = {k: v for k, v in t.items() if k not in ('isim', 'kanal')}
@@ -170,7 +173,15 @@ def main():
             x['son'] = son[t['kanal']][:10]; x['adet'] = adet[t['kanal']]
             if fiyat[t['kanal']]:
                 x['fiyat'] = [min(fiyat[t['kanal']]), max(fiyat[t['kanal']])]
-        x['satan'] = satici.get(t['ad'], [])
+        x['satan'] = []
+        for y in satici.get(t['ad'], []):
+            y = {k: v for k, v in y.items() if k not in ('post', 'tu')}
+            if y['k'] == 'foto':
+                fr = foto.get(t['ad'] + '|' + y['u'])
+                if not fr or fr.get('b') is None or fr['b'] < ESIK:   # %100 aynı olduğu doğrulanamayanı gösterme
+                    continue
+                y.update(sf='data:image/jpeg;base64,' + fr['sf'], tf='data:image/jpeg;base64,' + fr['tf'], b=fr['b'])
+            x['satan'].append(y)
         x.setdefault('kanit', 'yok')
         x['kim'] = kim.most_common()
         x['ornek'] = ornek

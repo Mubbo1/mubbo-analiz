@@ -2,8 +2,8 @@
 "markalar": {
 "outfitman": {
 "marka": "Outfit-Man",
-"urun": 513,
-"tarih": "2026-12-02",
+"urun": 511,
+"tarih": "2026-12-03",
 "durum": "ok",
 "sure": 9,
 "yeni_gorsel": 0
@@ -11,7 +11,7 @@
 "lazzy": {
 "marka": "Lazzy Shoes & Wear",
 "urun": 349,
-"tarih": "2026-12-02",
+"tarih": "2026-12-03",
 "durum": "ok",
 "sure": 1,
 "yeni_gorsel": 0
@@ -19,7 +19,7 @@
 "papel": {
 "marka": "Papel Giyim",
 "urun": 274,
-"tarih": "2026-12-02",
+"tarih": "2026-12-03",
 "durum": "ok",
 "sure": 3,
 "yeni_gorsel": 0
@@ -27,143 +27,143 @@
 "piedraman": {
 "marka": "Piedraman",
 "urun": 83,
-"tarih": "2026-12-02",
+"tarih": "2026-12-03",
 "durum": "ok",
-"sure": 9,
+"sure": 8,
 "yeni_gorsel": 0
 },
 "madmext": {
 "marka": "Madmext",
-"urun": 4792,
-"tarih": "2026-12-02",
+"urun": 4794,
+"tarih": "2026-12-03",
 "durum": "ok",
-"sure": 258,
-"yeni_gorsel": 0
+"sure": 159,
+"yeni_gorsel": 1
 },
 "ferell": {
 "marka": "Ferell Moda",
-"urun": 837,
+"urun": 827,
 "tarih": "2026-12-03",
 "durum": "ok",
-"sure": 7,
-"yeni_gorsel": 4
+"sure": 11,
+"yeni_gorsel": 0
 },
 "davidgerenzo": {
 "marka": "David Gerenzo",
 "urun": 27,
-"tarih": "2026-12-02",
+"tarih": "2026-12-03",
 "durum": "ok",
 "sure": 1,
 "yeni_gorsel": 0
 },
 "grimelange": {
 "marka": "Grimelange",
-"urun": 1353,
-"tarih": "2026-12-02",
+"urun": 1355,
+"tarih": "2026-12-03",
 "durum": "ok",
-"sure": 48,
+"sure": 46,
 "yeni_gorsel": 0
 },
 "forer": {
 "marka": "Forer Wear",
-"urun": 136,
-"tarih": "2026-12-02",
+"urun": 137,
+"tarih": "2026-12-03",
 "durum": "ok",
-"sure": 29,
+"sure": 26,
 "yeni_gorsel": 0
 },
 "nomarc": {
 "marka": "NOMARC",
-"urun": 2168,
-"tarih": "2026-12-02",
+"urun": 2163,
+"tarih": "2026-12-03",
 "durum": "ok",
-"sure": 75,
-"yeni_gorsel": 4
+"sure": 70,
+"yeni_gorsel": 0
 },
 "flaw": {
 "marka": "Flaw Wear",
-"urun": 687,
-"tarih": "2026-12-02",
+"urun": 690,
+"tarih": "2026-12-03",
 "durum": "ok",
-"sure": 11,
+"sure": 12,
 "yeni_gorsel": 0
 },
 "deepsea": {
 "marka": "DeepSEA",
-"urun": 917,
-"tarih": "2026-12-02",
+"urun": 919,
+"tarih": "2026-12-03",
 "durum": "ok",
-"sure": 198,
-"yeni_gorsel": 0
+"sure": 188,
+"yeni_gorsel": 7
 },
 "no362": {
 "marka": "No 362 Clo",
-"urun": 1414,
-"tarih": "2026-12-02",
+"urun": 1416,
+"tarih": "2026-12-03",
 "durum": "ok",
-"sure": 19,
-"yeni_gorsel": 0
+"sure": 17,
+"yeni_gorsel": 1
 },
 "semih": {
 "marka": "Semih Kurtulmuş",
-"urun": 671,
-"tarih": "2026-12-02",
+"urun": 674,
+"tarih": "2026-12-03",
 "durum": "ok",
-"sure": 9,
-"yeni_gorsel": 16
+"sure": 8,
+"yeni_gorsel": 3
 },
 "bytagayman": {
 "marka": "Bytagayman",
 "urun": 173,
-"tarih": "2026-12-02",
+"tarih": "2026-12-03",
 "durum": "ok",
-"sure": 41,
+"sure": 44,
 "yeni_gorsel": 0
 },
 "manstro": {
 "marka": "The Manstro",
-"urun": 414,
-"tarih": "2026-12-02",
+"urun": 420,
+"tarih": "2026-12-03",
 "durum": "ok",
-"sure": 59,
-"yeni_gorsel": 0
+"sure": 40,
+"yeni_gorsel": 6
 },
 "hafka": {
 "marka": "Hafka Giyim",
-"urun": 1608,
-"tarih": "2026-12-02",
+"urun": 1603,
+"tarih": "2026-12-03",
 "durum": "ok",
-"sure": 170,
+"sure": 125,
 "yeni_gorsel": 0
 },
 "ketench": {
 "marka": "Ketench",
-"urun": 1248,
-"tarih": "2026-12-02",
+"urun": 1257,
+"tarih": "2026-12-03",
 "durum": "ok",
-"sure": 15,
-"yeni_gorsel": 22
+"sure": 16,
+"yeni_gorsel": 7
 },
 "livioferri": {
 "marka": "Livio Ferri",
 "urun": 109,
-"tarih": "2026-12-02",
+"tarih": "2026-12-03",
 "durum": "ok",
 "sure": 1,
-"yeni_gorsel": 0
+"yeni_gorsel": 1
 },
 "abluka": {
 "marka": "Abluka Online",
-"urun": 1351,
-"tarih": "2026-12-02",
+"urun": 1345,
+"tarih": "2026-12-03",
 "durum": "ok",
-"sure": 50,
-"yeni_gorsel": 4
+"sure": 42,
+"yeni_gorsel": 0
 },
 "badbear": {
 "marka": "Bad Bear",
 "urun": 221,
-"tarih": "2026-12-02",
+"tarih": "2026-12-03",
 "durum": "ok",
 "sure": 4,
 "yeni_gorsel": 0
@@ -171,63 +171,63 @@
 "bpm": {
 "marka": "Bpm Wear",
 "urun": 1088,
-"tarih": "2026-12-02",
+"tarih": "2026-12-03",
 "durum": "ok",
-"sure": 17,
+"sure": 16,
 "yeni_gorsel": 0
 },
 "labels": {
 "marka": "Labels Wear",
 "urun": 187,
-"tarih": "2026-12-02",
+"tarih": "2026-12-03",
 "durum": "ok",
 "sure": 3,
-"yeni_gorsel": 9
+"yeni_gorsel": 0
 },
 "respire": {
 "marka": "Respire",
-"urun": 858,
-"tarih": "2026-12-02",
+"urun": 853,
+"tarih": "2026-12-03",
 "durum": "ok",
-"sure": 56,
-"yeni_gorsel": 1
+"sure": 52,
+"yeni_gorsel": 0
 },
 "slatra": {
 "marka": "Slatra",
-"urun": 431,
-"tarih": "2026-12-02",
+"urun": 421,
+"tarih": "2026-12-03",
 "durum": "ok",
-"sure": 12,
+"sure": 11,
 "yeni_gorsel": 0
 },
 "streetbox": {
 "marka": "Streetbox",
 "urun": 196,
-"tarih": "2026-12-02",
+"tarih": "2026-12-03",
 "durum": "ok",
-"sure": 4,
+"sure": 3,
 "yeni_gorsel": 0
 },
 "tarzcool": {
 "marka": "Tarz Cool",
 "urun": 251,
-"tarih": "2026-12-02",
+"tarih": "2026-12-03",
 "durum": "ok",
-"sure": 9,
-"yeni_gorsel": 12
+"sure": 8,
+"yeni_gorsel": 0
 },
 "catch": {
 "marka": "Catch Jeans",
-"urun": 519,
-"tarih": "2026-12-02",
+"urun": 551,
+"tarih": "2026-12-03",
 "durum": "ok",
-"sure": 2,
-"yeni_gorsel": 0
+"sure": 3,
+"yeni_gorsel": 36
 },
 "giesto": {
 "marka": "Giesto",
-"urun": 1030,
-"tarih": "2026-12-02",
+"urun": 1028,
+"tarih": "2026-12-03",
 "durum": "ok",
 "sure": 2,
 "yeni_gorsel": 0
@@ -235,15 +235,15 @@
 "juniorcrime": {
 "marka": "JuniorCrime",
 "urun": 210,
-"tarih": "2026-12-02",
+"tarih": "2026-12-03",
 "durum": "ok",
 "sure": 1,
-"yeni_gorsel": 2
+"yeni_gorsel": 0
 },
 "studio8": {
 "marka": "Studio8 Online",
 "urun": 350,
-"tarih": "2026-12-02",
+"tarih": "2026-12-03",
 "durum": "ok",
 "sure": 1,
 "yeni_gorsel": 0
@@ -251,123 +251,123 @@
 "thechamp": {
 "marka": "The Champ",
 "urun": 692,
-"tarih": "2026-12-02",
-"durum": "ok",
-"sure": 5,
-"yeni_gorsel": 0
-},
-"vamos": {
-"marka": "Vamos Clo",
-"urun": 2409,
-"tarih": "2026-12-02",
+"tarih": "2026-12-03",
 "durum": "ok",
 "sure": 7,
 "yeni_gorsel": 0
 },
+"vamos": {
+"marka": "Vamos Clo",
+"urun": 2407,
+"tarih": "2026-12-03",
+"durum": "ok",
+"sure": 6,
+"yeni_gorsel": 0
+},
 "gangown": {
 "marka": "Gangown",
-"urun": 735,
-"tarih": "2026-12-02",
+"urun": 739,
+"tarih": "2026-12-03",
 "durum": "ok",
-"sure": 121,
-"yeni_gorsel": 0
+"sure": 113,
+"yeni_gorsel": 5
 },
 "void": {
 "marka": "VOID TR",
 "urun": 507,
-"tarih": "2026-12-02",
+"tarih": "2026-12-03",
 "durum": "ok",
-"sure": 257,
+"sure": 171,
 "yeni_gorsel": 0
 },
 "wunder": {
 "marka": "Wunder",
-"urun": 3320,
-"tarih": "2026-12-02",
+"urun": 3310,
+"tarih": "2026-12-03",
 "durum": "ok",
-"sure": 156,
-"yeni_gorsel": 13
+"sure": 123,
+"yeni_gorsel": 0
 },
 "bylondon": {
 "marka": "By London Butik",
-"urun": 716,
-"tarih": "2026-12-02",
+"urun": 715,
+"tarih": "2026-12-03",
 "durum": "ok",
-"sure": 635,
+"sure": 612,
 "yeni_gorsel": 0
 },
 "erdtrend": {
 "marka": "ErdTrend",
 "urun": 143,
-"tarih": "2026-12-02",
+"tarih": "2026-12-03",
 "durum": "ok",
-"sure": 35,
+"sure": 29,
 "yeni_gorsel": 0
 },
 "kaft": {
 "marka": "Kaft",
-"urun": 282,
-"tarih": "2026-12-02",
+"urun": 310,
+"tarih": "2026-12-03",
 "durum": "ok",
-"sure": 50,
+"sure": 47,
 "yeni_gorsel": 0
 },
 "tarzyeri": {
 "marka": "Tarz Yeri",
-"urun": 1977,
-"tarih": "2026-12-02",
+"urun": 1985,
+"tarih": "2026-12-03",
 "durum": "ok",
-"sure": 2808,
-"yeni_gorsel": 5
+"sure": 2251,
+"yeni_gorsel": 3
 },
 "voltaj": {
 "marka": "Voltaj Giyim",
-"urun": 2027,
-"tarih": "2026-12-02",
+"urun": 2113,
+"tarih": "2026-12-03",
 "durum": "ok",
-"sure": 317,
-"yeni_gorsel": 0
+"sure": 258,
+"yeni_gorsel": 86
 },
 "zaee": {
 "marka": "Zaee Giyim",
 "urun": 551,
-"tarih": "2026-12-02",
+"tarih": "2026-12-03",
 "durum": "ok",
-"sure": 106,
-"yeni_gorsel": 2
+"sure": 78,
+"yeni_gorsel": 1
 },
 "zafoni": {
 "marka": "Zafoni",
 "urun": 1468,
-"tarih": "2026-12-02",
+"tarih": "2026-12-03",
 "durum": "ok",
-"sure": 282,
+"sure": 266,
 "yeni_gorsel": 0
 },
 "bybasicman": {
 "marka": "ByBasicMan",
-"urun": 11310,
-"tarih": "2026-12-02",
+"urun": 11296,
+"tarih": "2026-12-03",
 "durum": "ok",
-"sure": 359,
-"yeni_gorsel": 0
+"sure": 332,
+"yeni_gorsel": 1
 },
 "uttbasic": {
 "marka": "UTT Basic",
-"urun": 566,
-"tarih": "2026-12-02",
+"urun": 563,
+"tarih": "2026-12-03",
 "durum": "ok",
-"sure": 12,
-"yeni_gorsel": 12
+"sure": 11,
+"yeni_gorsel": 0
 },
 "toriasman": {
 "marka": "Torias Man",
-"urun": 878,
-"tarih": "2026-12-02",
+"urun": 885,
+"tarih": "2026-12-03",
 "durum": "ok",
-"sure": 13,
-"yeni_gorsel": 36
+"sure": 11,
+"yeni_gorsel": 13
 }
 },
-"son": "2026-12-02T21:49:46Z"
+"son": "2026-12-03T15:00:23Z"
 }

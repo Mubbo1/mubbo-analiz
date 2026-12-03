@@ -4,6 +4,9 @@ name: Reklamları siteye işle
 # Şifreli dosyaları açmak için depo sırrı MUBBO_SIFRE gerekir (Settings > Secrets and variables > Actions).
 on:
   workflow_dispatch:
+  workflow_run:            # her reklam toplamasından sonra (3 saatte bir): yeni reklamlar ve yayın durumu hemen siteye
+    workflows: ['Rakip reklamları (Meta Reklam Kütüphanesi)']
+    types: [completed]
   schedule:
     - cron: '41 15 * * *'   # her gün 18.41 TR
 
@@ -34,11 +37,11 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # yeni reklam eklenmediyse şifreli dosyaları yeniden yazma (depo şişmesin)
           if git diff --quiet -- data/reklam_eklenen.json; then
-            echo "Yeni reklam yok"; cp data/reklam_durum.json /tmp/durum.json; git checkout -- data; git clean -fdq data; cp /tmp/durum.json data/reklam_durum.json
-            git add data/reklam_durum.json; git commit -m "Reklam kontrolü: yeni reklam yok" || exit 0
+            echo "Yeni reklam yok"; cp data/reklam_durum.json /tmp/durum.json; cp data/reklam_aktif.bin /tmp/aktif.bin; git checkout -- data; git clean -fdq data; cp /tmp/durum.json data/reklam_durum.json; cp /tmp/aktif.bin data/reklam_aktif.bin
+            git add data/reklam_durum.json data/reklam_aktif.bin; git commit -m "Reklam yayın durumu güncellendi" || exit 0
             for i in 1 2 3; do git pull --rebase -X theirs && git push && exit 0; sleep 5; done; exit 1
           fi
-          git add -A data/reklam_[0-9]*.bin data/reklam_ozet.bin data/reklam_eklenen.json data/reklam_durum.json
+          git add -A data/reklam_[0-9]*.bin data/reklam_ozet.bin data/reklam_eklenen.json data/reklam_durum.json data/reklam_aktif.bin
           git commit -m "Rakip reklamları siteye işlendi"
           for i in 1 2 3; do git pull --rebase -X theirs && git push && exit 0; sleep 5; done
           exit 1

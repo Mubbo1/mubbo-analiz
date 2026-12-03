@@ -181,7 +181,9 @@ async def sayfa_tara(page, pid, sure):
                 pencere[:0] = [(a + dt.timedelta(days=i), a + dt.timedelta(days=i)) for i in range(gun)]
     if pencere:
         print(f'  süre doldu, {len(pencere)} aralık kaldı')
-    return bulunan
+    # pencereler yeniden eskiye sırayla tarandı: bu tarihten SONRA başlamış aktif reklamların hepsi görüldü
+    kapsam = pencere[0][1].isoformat() if pencere else '2000-01-01'
+    return bulunan, kapsam
 
 
 async def gorsel_indir(ctx, url):
@@ -204,7 +206,7 @@ async def main():
     if '--deneme' in sys.argv:
         deneme = set(x.strip() for x in sys.argv[sys.argv.index('--deneme') + 1].split(','))
     sayfalar = json.load(open(SAYFA_DOSYA)) if os.path.exists(SAYFA_DOSYA) else {}
-    sonuc = {}
+    sonuc = {}; kapsam = {}
     # Meta, aynı sunucudan art arda gelen sorguları birkaç markadan sonra boş döndürüyor.
     # Bu yüzden her çalışma sıradaki markadan başlar, kısıtlama başlayınca durur; sonraki çalışma kaldığı yerden devam eder.
     sira = json.load(open(SIRA_DOSYA)).get('sira', 0) if os.path.exists(SIRA_DOSYA) else 0
@@ -250,18 +252,19 @@ async def main():
                 print(f'{marka}: arama {len(ads)} reklam, sayfa kimlikleri {ids}')
                 if ids:
                     sayfalar[marka] = ids
-            hepsi = {}
+            hepsi = {}; kap = []
             for pid in ids:
                 kalan = max(60, MARKA_SURE - (time.time() - t0))
-                ads = await sayfa_tara(page, pid, kalan)
+                ads, kp = await sayfa_tara(page, pid, kalan); kap.append(kp)
                 for a in ads.values():
                     if str(a.get('page_id') or '') == pid:
                         hepsi[str(a['ad_archive_id'])] = sade(a)
             if ids and not hepsi:
                 print(f'{marka}: boş geldi, 60 sn bekleyip yeniden deneniyor')
                 await page.wait_for_timeout(60000)
+                kap = []
                 for pid in ids:
-                    ads = await sayfa_tara(page, pid, 90)
+                    ads, kp = await sayfa_tara(page, pid, 90); kap.append(kp)
                     for a in ads.values():
                         if str(a.get('page_id') or '') == pid:
                             hepsi[str(a['ad_archive_id'])] = sade(a)
@@ -273,6 +276,7 @@ async def main():
             for i in range(0, len(liste), 16):
                 await asyncio.gather(*(tek(r) for r in liste[i:i + 16]))
             sonuc[marka] = liste
+            kapsam[marka] = max(kap) if kap else None
             bos_ard = bos_ard + 1 if (ids and not liste) else 0
             print(f'{marka}: {len(liste)} aktif reklam ({int(time.time() - t0)} sn)')
             if deneme and liste:
@@ -295,7 +299,8 @@ async def main():
     simdi = dt.datetime.utcnow() + dt.timedelta(hours=3)
     os.makedirs(HAM_KLASOR, exist_ok=True)
     open(os.path.join(HAM_KLASOR, simdi.strftime('%Y%m%d%H%M') + '.bin'), 'wb').write(
-        yu.sifrele({'tarih': simdi.strftime('%Y-%m-%d'), 'markalar': sonuc}))
+        yu.sifrele({'tarih': simdi.strftime('%Y-%m-%d'), 'zaman': simdi.strftime('%Y-%m-%d %H:%M'), 'markalar': sonuc,
+                    'kapsam': {m: kapsam.get(m) for m in sonuc}}))
     # 10 günden eski parçaları çıkar (birleştirme her gün yapılıyor; git geçmişinde durur)
     sinir = (simdi - dt.timedelta(days=10)).strftime('%Y%m%d')
     for f in os.listdir(HAM_KLASOR):

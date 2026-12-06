@@ -1,10 +1,15 @@
-import urllib.request, re
+import sys, datetime as dt, json
+sys.path.insert(0, 'scripts')
+import sikayet as sk
+sk.ARACI['on'] = True
 out = []
-for hdr in ({'X-Return-Format': 'html'}, {'X-Return-Format': 'html', 'X-Engine': 'browser'}, {}):
+for y in ['/ketench', '/ferell-moda', '/torias-man']:
     try:
-        req = urllib.request.Request('https://r.jina.ai/https://www.sikayetvar.com/ketench', headers=dict({'User-Agent': 'Mozilla/5.0', 'Accept': 'text/html'}, **hdr))
-        h = urllib.request.urlopen(req, timeout=90).read().decode('utf-8', 'replace')
-        out.append(f"{hdr}: uzunluk {len(h)} | Complaint_Card_Title {h.count('Complaint_Card_Title')} | /100 {'/100' in h} | şikayet< {len(re.findall(r'>[\d.]+ şikayet<', h))} | baş: {re.sub(r'\s+', ' ', h[:200])}")
+        h = sk.get(sk.SV + y)
+        d = sk.oku(y, dt.date.today())
+        out.append(f"{y}: uzunluk {len(h)} puan {d['puan']} sikayet {d['sikayet']} kart {len(d['son'])} ilk {d['son'][0] if d['son'] else '-'}")
+        if not d['son']:
+            i = h.find('Complaint_Card_Title'); out.append('   örnek: ' + h[i - 300:i + 500].replace('\n', ' '))
     except Exception as e:
-        out.append(f'{hdr}: HATA {str(e)[:80]}')
+        out.append(f'{y}: HATA {e}')
 open('deneme.txt', 'w').write('\n'.join(out))

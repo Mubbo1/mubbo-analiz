@@ -147,7 +147,7 @@ def main():
             print('HATA', marka, ex, flush=True)
             out.append({'marka': marka, 'hata': str(ex)[:80]})
         time.sleep(1.5)
-    if not any(x.get('sikayet') is not None for x in out):
+    if sum(1 for x in out if x.get('son') or x.get('puan') is not None) < max(3, len(out) // 3):
         sys.exit('Hiçbir sayfa okunamadı (Şikayetvar sunucuyu engelliyor olabilir); eski veri korunuyor.')
     json.dump(sayfa, open(SAYFA, 'w'), ensure_ascii=False, indent=1)
     open(CIKTI, 'wb').write(t.sifrele({'tarih': bugun.isoformat(), 'markalar': out, 'gecmis': gec}, o))

@@ -1,3 +1,5 @@
-{'X-Return-Format': 'html'}: uzunluk 355963 | Complaint_Card_Title 23 | /100 True | şikayet< 1 | baş: <html lang="tr-TR"><head><meta charSet="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover, interactive-widget=resizes-co
-{'X-Return-Format': 'html', 'X-Engine': 'browser'}: HATA HTTP Error 401: Unauthorized
-{}: uzunluk 11397 | Complaint_Card_Title 0 | /100 False | şikayet< 0 | baş: Title: Ketench Yanıltıcı Beden Tavsiyesi Ve Ücretli İade URL Source: https://www.sikayetvar.com/ketench Published Time: 2026-08-19T20:02:48+03:00 Markdown Content: 1 ### [Ketench Yanıltıcı Beden T
+/ketench: uzunluk 355963 puan 0 sikayet 41 kart 10 ilk {'b': 'Ketench Yanıltıcı Beden Tavsiyesi Ve Ücretli İade', 'l': 'https://www.sikayetvar.com/ketench/ketench-yaniltici-beden-tavsiyesi-ve-ucretli-iade', 't': '2026-08-19'}
+/ferell-moda: uzunluk 18073 puan None sikayet 0 kart 0 ilk -
+   örnek: 
+/torias-man: uzunluk 18067 puan None sikayet 0 kart 0 ilk -
+   örnek: 

@@ -33,6 +33,7 @@ def sayfa_fiyati(h):
                r'"@type"\s*:\s*"Offer"[^}]*?"price"\s*:\s*"?([\d.,]+)', r'"price"\s*:\s*"?([\d.,]+)"?\s*,\s*"priceCurrency"\s*:\s*"TRY"',
                r'"priceCurrency"\s*:\s*"TRY"\s*,\s*"price"\s*:\s*"?([\d.,]+)', r'itemprop="price"[^>]*content="([\d.,]+)"',
                # yapısal veri yoksa: sayfa içi JSON ve fiyat alanları (rastgele "TL" yazıları alınmaz: kargo eşiği vb. karışmasın)
+               r'"productPriceKDVIncluded"\s*:\s*(\d+(?:\.\d+)?)',   # Ticimax siteleri: KDV dahil satış fiyatı (indirimli)
                r'"(?:discountedPrice|salePrice|sellingPrice|price)"\s*:\s*"?(\d[\d.,]*)"?', r'data-(?:price|fiyat)="(\d[\d.,]*)"',
                r'(?:indirimliFiyat|discount-price|product-price|urunFiyat|sale-price)[^>]*>\s*(?:<[^>]+>\s*)*(\d{1,3}(?:\.\d{3})*,\d{2})'):
         m = re.search(rx, h)

@@ -1,5 +1,4 @@
-/ketench: uzunluk 355963 puan 0 sikayet 41 kart 10 ilk {'b': 'Ketench Yanıltıcı Beden Tavsiyesi Ve Ücretli İade', 'l': 'https://www.sikayetvar.com/ketench/ketench-yaniltici-beden-tavsiyesi-ve-ucretli-iade', 't': '2026-08-19'}
-/ferell-moda: uzunluk 18073 puan None sikayet 0 kart 0 ilk -
-   örnek: 
-/torias-man: uzunluk 18067 puan None sikayet 0 kart 0 ilk -
-   örnek: 
+/ferell-moda: uzunluk 18072 puan None sikayet 0 kart 0 ilk -
+   baş: <html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>CAPTCHA Check</title> <meta http-equiv="refresh" content="360"></head> <body> <div class="error-page"> <div class="container"> <section class="error-wrapper error-type-2"> <div class="error-block"> <svg class="error-icon" width="89" height="89" viewBox="0 0 89 89" fill="none" xmlns="http://www.w3.org/2000/svg" /> <h1>CAPTCHA Check</h1> <p>Please complete the CAPTCHA verificat
+/torias-man: uzunluk 18066 puan None sikayet 0 kart 0 ilk -
+   baş: <html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>CAPTCHA Check</title> <meta http-equiv="refresh" content="360"></head> <body> <div class="error-page"> <div class="container"> <section class="error-wrapper error-type-2"> <div class="error-block"> <svg class="error-icon" width="89" height="89" viewBox="0 0 89 89" fill="none" xmlns="http://www.w3.org/2000/svg" /> <h1>CAPTCHA Check</h1> <p>Please complete the CAPTCHA verificat

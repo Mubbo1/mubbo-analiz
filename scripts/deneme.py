@@ -1,28 +1,42 @@
-import sys, re, glob, urllib.request, collections
+"""Taksit tablolarını bağımsız doğrula: her Ticimax sitesinin canlı taksit API'si (1.000 ve 2.500 TL) + bir ürün sayfasındaki
+taksit sekmesi. Sonuç şifreli data/banka_kontrol.bin (rakip verisi açık depoya düz yazılmaz)."""
+import sys, json, re, os, html, urllib.request, urllib.parse
 sys.path.insert(0, 'scripts')
-import tg_eslestir as t
-o = t.ozel_anahtar(); ornek = {}
-for f in sorted(glob.glob('data/katalog/*.bin')):
-    for r in t.coz(f, o):
-        g = r.get('g') or ''
-        d = re.sub(r'^https?://([^/]+).*', r'\1', g)
-        if g.startswith('http') and d not in ornek: ornek[d] = g
-def kucuk(u):
-    if '/cdn-cgi/image/' in u: return re.sub(r'/cdn-cgi/image/[^/]+/', '/cdn-cgi/image/width=300,quality=75,format=webp/', u)
-    if 'cdn.myikas.com/images/' in u: return re.sub(r'/(\d{3,4})/([^/]+)$', r'/360/\2', u)
-    if 'cdn.shopify.com' in u: return re.sub(r'([?&])width=\d+', r'\1', u) + ('&' if '?' in u else '?') + 'width=300'
-    if 'qukasoft.com' in u or 'percdn.com' in u: return re.sub(r'-sw\d+sh\d+', '-sw300sh400', u)
-    if 'large_default' in u: return u.replace('large_default', 'home_default')
-    if 'witcdn.' in u or 'voltaj.com.tr' in u: return re.sub(r'-O\.(jpe?g|png|webp)', r'-K.\1', u)
-    if 'zafoni.com/i/l/' in u: return u.replace('/i/l/', '/i/m/')
-    return u
-def boy(u):
+import tg_eslestir as t, yeni_urun as yu, banka
+o = t.ozel_anahtar()
+kayit = {x['site']: x for x in t.coz('data/banka.bin', o) if x.get('bankalar')}
+out = {}
+for site, x in kayit.items():
+    r = {'marka': x['marka']}
+    kok = 'https://' + (site if site.startswith('www.') else 'www.' + site)
     try:
-        req = urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0'})
-        with urllib.request.urlopen(req, timeout=20) as r: return r.status, len(r.read())
-    except Exception as e: return str(e)[:40], 0
-out = []
-for d, u in ornek.items():
-    k = kucuk(u); a = boy(u); b = boy(k) if k != u else ('-', 0)
-    out.append(f'{d}: orijinal {a} -> küçük {b}\n   {k[:150]}')
-open('deneme.txt', 'w').write('\n'.join(out))
+        son, _ = banka.al(kok); kok = '{0.scheme}://{0.netloc}'.format(urllib.parse.urlsplit(son))
+    except Exception as e:
+        r['hata'] = str(e)[:60]
+    for tutar in (1000, 2500):
+        try:
+            _, tx = banka.al(f'{kok}/api/bank/GetBankInstallments?Amount={tutar}&MaxInstallment=12&CurrencyCode=TRY', 'application/json')
+            j = json.loads(tx)
+            r[str(tutar)] = {b['bankName'].strip(): [[i['installment'], i['totalAmount']] for i in b['installments']] for b in j.get('bankInstallments', [])}
+        except Exception as e:
+            r[str(tutar)] = 'HATA ' + str(e)[:60]
+    # ürün sayfası: sitenin müşteriye gösterdiği taksit sekmesi
+    try:
+        u = next(u for u in sorted(yu.sitemap(site.replace('www.', '')))[:200] if yu.urun_sayfasi(u))
+        _, h = banka.al(u)
+        r['urun'] = u
+        r['urun_fiyat'] = re.findall(r'"productPriceKDVIncluded"\s*:\s*([\d.]+)', h)[:1]
+        r['urun_taksit_html'] = [html.unescape(re.sub(r'<[^>]+>', ' ', m)).split()[:40] for m in re.findall(r'(?is)<div[^>]+(?:taksit|installment)[^>]*>(.{0,1500}?)</div>', h)][:3]
+        pid = re.findall(r'"productId"\s*:\s*(\d+)', h)[:1]
+        r['pid'] = pid
+        if pid:
+            try:
+                _, tx = banka.al(f'{kok}/api/product/GetProductInstallments?productId={pid[0]}', 'application/json')
+                r['urun_api'] = tx[:3000]
+            except Exception as e:
+                r['urun_api'] = 'HATA ' + str(e)[:60]
+    except Exception as e:
+        r['urun_hata'] = str(e)[:60]
+    out[site] = r
+open('data/banka_kontrol.bin', 'wb').write(t.sifrele(out, o))
+print(len(out), 'site denetlendi')

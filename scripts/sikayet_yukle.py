@@ -1,15 +1,13 @@
 #!/usr/bin/env python3
 """Tarayıcıdan gelen Şikayetvar verisini (data/sv_tmp.bin, scripts/sikayet_tarayici.js üretir) şifresini çözüp
 data/sikayet_durum.bin'e işler ve geçici dosyayı siler.
-Kullanım: MUBBO_SIFRE=... python3 scripts/sikayet_yukle.py <anahtar-hex>"""
-import gzip, json, os, sys
-from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+Kullanım: MUBBO_SIFRE=... python3 scripts/sikayet_yukle.py   (GitHub'da sv_tmp.bin yüklenince kendiliğinden çalışır)"""
+import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import sikayet as sk
 
 yol = os.path.join(sk.DATA, 'sv_tmp.bin')
-b = open(yol, 'rb').read()
-d = json.loads(gzip.decompress(AESGCM(bytes.fromhex(sys.argv[1])).decrypt(b[:12], b[12:], None)))
+d = sk.t.coz(yol, sk.t.ozel_anahtar())
 sp = json.load(open(sk.SAYFA)); ters = {v: k for k, v in sp.items() if v}
 
 

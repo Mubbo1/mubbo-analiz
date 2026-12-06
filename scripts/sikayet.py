@@ -31,7 +31,29 @@ def fold(s):
     return re.sub(r'[^a-z0-9]+', '', unicodedata.normalize('NFKD', s))
 
 
+ARACI = {'on': False}   # Şikayetvar GitHub'ı engellerse sayfa açık okuma servisi (r.jina.ai) üzerinden ham HTML olarak alınır
+
+
 def get(u):
+    if not ARACI['on']:
+        try:
+            return _get(u)
+        except urllib.error.HTTPError as e:
+            if e.code != 403:
+                raise
+            ARACI['on'] = True; print('Şikayetvar doğrudan engelledi; aracı servis kullanılıyor', flush=True)
+    req = urllib.request.Request('https://r.jina.ai/' + u, headers={'User-Agent': yu.UA, 'X-Return-Format': 'html', 'Accept': 'text/html'})
+    for i in range(4):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return r.read().decode('utf-8', 'replace')
+        except Exception:
+            if i == 3:
+                raise
+            time.sleep(6 * (i + 1))
+
+
+def _get(u):
     req = urllib.request.Request(u, headers={'User-Agent': yu.UA, 'Accept': 'text/html,*/*', 'Accept-Language': 'tr-TR,tr;q=0.9'})
     for i in range(3):
         try:
@@ -39,7 +61,7 @@ def get(u):
                 b = r.read()
                 return (gzip.decompress(b) if b[:2] == b'\x1f\x8b' else b).decode('utf-8', 'replace')
         except urllib.error.HTTPError as e:
-            if e.code == 404 or i == 2:
+            if e.code in (403, 404) or i == 2:
                 raise
         except Exception:
             if i == 2:
@@ -84,7 +106,7 @@ def oku(yol, bugun):
     for b in h.split('data-inp="Complaint_Card_Title"')[1:]:
         bas = re.search(r'href="([^"]+)">([^<]+)</a>', b)
         tr = re.search(r'data-inp="Date_Tooltip">([^<]+)<', b)
-        if bas:
+        if bas and bas.group(1) != '/hakkimizda':
             kartlar.append({'b': html.unescape(bas.group(2)).strip(), 'l': SV + bas.group(1), 't': tarih(tr.group(1), bugun) if tr else None})
     return {'puan': int(puan.group(1)) if puan else None, 'degerlendirme': int(deg.group(1).replace('.', '')) if deg else 0,
             'sikayet': int(say.group(1).replace('.', '')) if say else len(kartlar), 'son': kartlar[:10]}

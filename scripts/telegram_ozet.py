@@ -48,7 +48,7 @@ def mesaj():
         return f' <i>(7 gün ort. {a:.0f}, {"+" if f >= 0 else ""}{f}%)</i>' if abs(f) >= 15 else f' <i>(ort. {a:.0f})</i>'
     bl = []
     # 1) genel tablo
-    s = [f'<b>📊 MUBBO · Rakip raporu · {gun(gun_)}</b>', '<i>Dünkü katalog taramasına göre, yalnız stoktaki ürünler</i>', '']
+    s = [f'<b>📊 VUBBO · Rakip raporu · {gun(gun_)}</b>', '<i>Dünkü katalog taramasına göre, yalnız stoktaki ürünler</i>', '']
     s.append(f'🟢 İndirime giren: <b>{son.get("dus", 0)}</b>{kiyas("dus")}')
     s.append(f'🔴 Zamlanan: <b>{son.get("art", 0)}</b>{kiyas("art")}')
     s.append(f'🆕 Yeni eklenen: <b>{son.get("yeni", 0)}</b>{kiyas("yeni")}')

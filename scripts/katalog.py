@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MUBBO Analiz — 21 rakibin tüm ürün kataloğunu (ad, güncel fiyat, eski fiyat, link) günlük yeniler.
+"""VUBBO Analiz — 21 rakibin tüm ürün kataloğunu (ad, güncel fiyat, eski fiyat, link) günlük yeniler.
 
 Altyapıya göre: Ticimax ürün listesi servisi, Shopify /products.json, diğerleri site haritası +
 ürün sayfası. Yalnız erkek ürünleri tutulur. Her marka data/katalog/<anahtar>.bin dosyasına

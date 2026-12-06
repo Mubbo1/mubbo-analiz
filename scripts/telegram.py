@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MUBBO Analiz — Telegram toptancı kanallarındaki yeni paylaşımları toplar.
+"""VUBBO Analiz — Telegram toptancı kanallarındaki yeni paylaşımları toplar.
 
 Herkese açık kanalların web önizlemesini (t.me/s/<kanal>) okur; her paylaşımın
 metnini, tarihini ve fotoğraflarını alır. Sonuçlar depodaki açık anahtarla
@@ -10,7 +10,7 @@ import base64, datetime as dt, gzip, hashlib, html, io, json, os, re, struct, sy
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, 'data')
-KANALLAR = ['hawkkingtoptan', 'quiikmaxx', 'HabbeeUnisex', 'hectormerter', 'PABELLONWEAR', 'savvi12', 'Dbdwk4I7aPQ2MzZk', 'quick_menn']
+KANALLAR = ['hawkkingtoptan', 'quiikmaxx', 'hectormerter', 'PABELLONWEAR', 'savvi12', 'Dbdwk4I7aPQ2MzZk', 'quick_menn']
 UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0 Safari/537.36'
 ILK_GUN = int(os.environ.get('GERI_GUN') or '3')   # ilk çalışmada (ya da GERI_GUN verilince) geriye kaç gün bakılsın
 GERI = bool(os.environ.get('GERI_GUN'))           # geriye dönük toplama: eski paylaşımları da al

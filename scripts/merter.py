@@ -45,7 +45,7 @@ TOPTANCI = [
      'tg': '+Dbdwk4I7aPQ2MzZk', 'kanal': 'Dbdwk4I7aPQ2MzZk'},
     {'k': 'habbee', 'ad': 'Habbee', 'tur': ['ust'], 'ne': 'Basic hoodie, fermuarlı kapüşonlu, sweat, takım',
      'neden': "Semih Kurtulmuş'un fermuarlı kapüşonlu sweat'i ve No 362 Clo'nun hoodie'leri Habbee'nin aynı çekim fotoğraflarıyla satılıyor.",
-     'tg': 'HabbeeUnisex', 'kanal': 'HabbeeUnisex'},
+     'kanal': 'HabbeeUnisex'},   # Telegram kanalı Kasım 2026'da kapandı
     {'k': 'quiikmaxx', 'ad': 'Quik-Max', 'tur': ['ust', 'pantolon'], 'ne': 'Sweat, örme kazak, kumaş takım',
      'neden': "Lazzy Shoes & Wear'in birkaç ürünü ve Ketench'in oversize sweat'i Quik-Max'in aynı çekim fotoğraflarıyla satılıyor.",
      'tg': 'quiikmaxx', 'kanal': 'quiikmaxx'},

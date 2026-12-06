@@ -31,7 +31,10 @@ def sayfa_fiyati(h):
     """Ürün sayfasındaki satış fiyatı: önce yapısal veri (JSON-LD / meta), yoksa boş."""
     for rx in (r'(?:product:price:amount|og:price:amount)"[^>]*content="([\d.,]+)"', r'content="([\d.,]+)"[^>]*(?:product:price:amount|og:price:amount)',
                r'"@type"\s*:\s*"Offer"[^}]*?"price"\s*:\s*"?([\d.,]+)', r'"price"\s*:\s*"?([\d.,]+)"?\s*,\s*"priceCurrency"\s*:\s*"TRY"',
-               r'"priceCurrency"\s*:\s*"TRY"\s*,\s*"price"\s*:\s*"?([\d.,]+)', r'itemprop="price"[^>]*content="([\d.,]+)"'):
+               r'"priceCurrency"\s*:\s*"TRY"\s*,\s*"price"\s*:\s*"?([\d.,]+)', r'itemprop="price"[^>]*content="([\d.,]+)"',
+               # yapısal veri yoksa: sayfa içi JSON ve fiyat alanları (rastgele "TL" yazıları alınmaz: kargo eşiği vb. karışmasın)
+               r'"(?:discountedPrice|salePrice|sellingPrice|price)"\s*:\s*"?(\d[\d.,]*)"?', r'data-(?:price|fiyat)="(\d[\d.,]*)"',
+               r'(?:indirimliFiyat|discount-price|product-price|urunFiyat|sale-price)[^>]*>\s*(?:<[^>]+>\s*)*(\d{1,3}(?:\.\d{3})*,\d{2})'):
         m = re.search(rx, h)
         if m:
             v = m.group(1)

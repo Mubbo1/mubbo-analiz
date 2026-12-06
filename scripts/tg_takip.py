@@ -83,8 +83,28 @@ def main():
         up = api(tok, 'getUpdates', offset=S.get('offset', 0) + 1 if S.get('offset') else 0, timeout=0).get('result', [])
     except Exception as ex:
         print('mesajlar okunamadı:', ex); up = []
+    karar = None
     for u in up:
         S['offset'] = max(S.get('offset', 0), u['update_id']); degisti = True
+        cq = u.get('callback_query')
+        if cq:   # tg_aday.py'nin sorduğu "Aynı ürün mü?" sorusuna verilen cevap
+            k = re.match(r'ay:([0-9a-f]{10}):([eh])$', cq.get('data') or '')
+            if k:
+                if karar is None:
+                    try:
+                        karar = t.coz(os.path.join(DATA, 'tg_karar.bin'), o)
+                    except Exception:
+                        karar = {}
+                karar[k.group(1)] = {'k': k.group(2), 't': dt.datetime.utcnow().isoformat(timespec='seconds')}
+                try:
+                    api(tok, 'answerCallbackQuery', callback_query_id=cq['id'], text='Kaydedildi')
+                    msg = cq.get('message') or {}
+                    ek = ('\n\n✅ <b>Aynı</b> dedin — en geç 3 saat içinde siteye eklenir.' if k.group(2) == 'e' else '\n\n❌ <b>Değil</b> dedin — bir daha sorulmayacak.')
+                    api(tok, 'editMessageCaption', chat_id=msg['chat']['id'], message_id=msg['message_id'],
+                        caption=e(msg.get('caption') or '') + ek, parse_mode='HTML')
+                except Exception as ex:
+                    print('cevap güncellenemedi:', type(ex).__name__)
+            continue
         m = u.get('message') or {}; chat = (m.get('chat') or {}).get('id'); metin = (m.get('text') or '').strip()
         if not chat or not metin:
             continue
@@ -161,6 +181,8 @@ def main():
         if uyari:
             yaz(tok, S['chat'], '<b>⭐ Takip listende değişiklik</b>\n\n' + '\n'.join(uyari) + f'\n\n<a href="{SITE}">Siteyi aç →</a>')
         print(len(uyari), 'uyarı')
+    if karar is not None:
+        open(os.path.join(DATA, 'tg_karar.bin'), 'wb').write(t.sifrele(karar, o))
     if degisti or not os.path.exists(YOL):
         open(YOL, 'wb').write(t.sifrele(S, o))
     print(len(S['liste']), 'ürün takipte;', len(up), 'mesaj işlendi')

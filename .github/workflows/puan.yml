@@ -1,0 +1,34 @@
+name: Rakip karnesi puanları
+
+# Her gün güncel katalog, reklam, sosyal medya ve Şikayetvar verisinden puanları yeniden hesaplar. Claude kullanmaz, ücretsizdir.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: depo-yaz
+  cancel-in-progress: false
+
+jobs:
+  hesapla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Gerekli paket
+        run: pip install --quiet cryptography pillow numpy
+      - name: Puanları hesapla
+        env:
+          MUBBO_SIFRE: ${{ secrets.MUBBO_SIFRE }}
+        run: python3 scripts/puan.py
+      - name: Kaydet
+        run: |
+          git config user.name "mubbo-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/puanlar.bin data/puan_gerekce.bin data/olcumler.bin data/puan_durum.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Karne puanları güncellendi"
+          for i in 1 2 3 4 5; do git pull --rebase -X theirs && git push && exit 0; sleep 7; done
+          exit 1

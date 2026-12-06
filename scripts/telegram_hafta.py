@@ -25,7 +25,7 @@ def mesaj():
     top = lambda k: sum(g.get(k, 0) for g in g7)
     bas = gun(g7[0]['gun']) if g7 else '', gun(d['tarih'])
     bl = []
-    s = [f'<b>📅 MUBBO · Haftalık rakip raporu</b>', f'<i>{bas[0]} – {bas[1]}</i>', '',
+    s = [f'<b>📅 VUBBO · Haftalık rakip raporu</b>', f'<i>{bas[0]} – {bas[1]}</i>', '',
          f'🟢 İndirime giren: <b>{top("dus")}</b>', f'🔴 Zamlanan: <b>{top("art")}</b>', f'🆕 Yeni eklenen: <b>{top("yeni")}</b>', f'🟣 Stoktan çıkan: <b>{top("bitti")}</b>']
     # satış: bu hafta / geçen hafta
     try:

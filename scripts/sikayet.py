@@ -31,29 +31,7 @@ def fold(s):
     return re.sub(r'[^a-z0-9]+', '', unicodedata.normalize('NFKD', s))
 
 
-ARACI = {'on': False}   # Şikayetvar GitHub'ı engellerse sayfa açık okuma servisi (r.jina.ai) üzerinden ham HTML olarak alınır
-
-
 def get(u):
-    if not ARACI['on']:
-        try:
-            return _get(u)
-        except urllib.error.HTTPError as e:
-            if e.code != 403:
-                raise
-            ARACI['on'] = True; print('Şikayetvar doğrudan engelledi; aracı servis kullanılıyor', flush=True)
-    req = urllib.request.Request('https://r.jina.ai/' + u, headers={'User-Agent': yu.UA, 'X-Return-Format': 'html', 'Accept': 'text/html'})
-    for i in range(4):
-        try:
-            with urllib.request.urlopen(req, timeout=60) as r:
-                return r.read().decode('utf-8', 'replace')
-        except Exception:
-            if i == 3:
-                raise
-            time.sleep(6 * (i + 1))
-
-
-def _get(u):
     req = urllib.request.Request(u, headers={'User-Agent': yu.UA, 'Accept': 'text/html,*/*', 'Accept-Language': 'tr-TR,tr;q=0.9'})
     for i in range(3):
         try:

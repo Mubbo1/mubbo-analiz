@@ -8,7 +8,7 @@ ISLER = [
     ('katalog.yml', 'gun', '13:30'), ('reklam-site.yml', 'gun', '15:41'),
     ('sosyal.yml', 'gun', '15:40'), ('tg-eslestir.yml', 'gun', '17:07'),
     ('sabah-ozet.yml', 'gun', '06:00'), ('hafta-rapor.yml', 'pzt', '06:10'),
-    ('banka.yml', 'pzt', '12:20'),
+    ('banka.yml', 'pzt', '12:20'), ('puan.yml', 'gun', '16:20'),
     ('reklam.yml', 'dk', 180), ('telegram.yml', 'dk', 180), ('saglik.yml', 'dk', 360),
     ('yeni-urun.yml', 'dk', 60), ('tg-takip.yml', 'dk', 15),
 ]

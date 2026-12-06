@@ -34,8 +34,8 @@ jobs:
           if [ "${{ github.event.workflow_run.name }}" = "Rakip katalog yenileme" ]; then python3 scripts/tg_takip.py --kontrol; else python3 scripts/tg_takip.py; fi
       - name: Kaydet
         run: |
-          if git status --porcelain data/tg_takip.bin | grep -q .; then
+          if git status --porcelain data/tg_takip.bin data/tg_karar.bin | grep -q .; then
             git config user.name "mubbo-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/tg_takip.bin; git commit -m "Takip listesi güncellendi"
+            git add data/tg_takip.bin; [ -f data/tg_karar.bin ] && git add data/tg_karar.bin; git commit -m "Takip listesi güncellendi"
             for i in 1 2 3 4 5; do git pull --rebase -X theirs && git push && exit 0; sleep 7; done; exit 1
           fi

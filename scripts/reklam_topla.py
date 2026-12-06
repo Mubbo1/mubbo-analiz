@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MUBBO Analiz — rakiplerin Instagram/Facebook'ta yayındaki reklamlarını Meta Reklam Kütüphanesi'nden toplar.
+"""VUBBO Analiz — rakiplerin Instagram/Facebook'ta yayındaki reklamlarını Meta Reklam Kütüphanesi'nden toplar.
 
 GitHub Actions günde bir çalıştırır (Playwright + Chromium). Her rakip için Reklam Kütüphanesi'nde
 alan adıyla arama yapar, rakibin sayfa kimliklerini bulur (data/reklam_sayfalar.json'da saklanır),

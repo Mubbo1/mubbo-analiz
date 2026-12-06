@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MUBBO Analiz — rakiplerin Instagram (ve bilinen TikTok) hesaplarının günlük ölçümleri.
+"""VUBBO Analiz — rakiplerin Instagram (ve bilinen TikTok) hesaplarının günlük ölçümleri.
 
 Kaynak: SocialBlade'in herkese açık profil sayfası (takipçi, takip, gönderi, etkileşim
 oranı, ortalama beğeni/yorum, not) ve son günlerin takipçi geçmişi. Her gün bir ölçüm

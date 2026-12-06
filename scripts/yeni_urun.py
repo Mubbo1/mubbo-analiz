@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MUBBO Analiz — rakip sitelerde yeni ürün kontrolü.
+"""VUBBO Analiz — rakip sitelerde yeni ürün kontrolü.
 
 GitHub Actions bunu saatte bir (ve "Run workflow" ile istendiğinde) çalıştırır.
 Her rakibin ürün listesini alır (Shopify: /products.json, diğerleri: sitemap),

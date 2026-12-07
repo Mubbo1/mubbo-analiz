@@ -224,6 +224,21 @@ def urun_galerisi(o, U, UK, T, rows, sh):
     print('ürün galerisi:', {k: len(v['urun']) for k, v in out.items()})
 
 
+def _igp():
+    """Instagram galerisi (tarayıcıdan alınmış son 12 paylaşım fotoğrafı; scripts/merter_ig.md) hangi parçada"""
+    out = {}
+    for k in range(6):   # 0-4 Instagram, 5 Google Haritalar fotoğrafları (Instagram'ı olmayanlar)
+        p = os.path.join(DATA, f'merter_ig_{k}.bin')
+        if os.path.exists(p):
+            try:
+                for a in tg.coz(p, tg.ozel_anahtar())['v']:
+                    out[a] = k
+            except Exception:
+                pass
+    return out
+
+
+IGP = _igp() if os.environ.get('MUBBO_SIFRE') else {}
 KONUM = json.load(open(os.path.join(DATA, 'merter_konum.json'))) if os.path.exists(os.path.join(DATA, 'merter_konum.json')) else {}
 
 
@@ -334,6 +349,8 @@ def main():
             if not x.get('adres') and kn.get('adres'):
                 x['adres'] = kn['adres']; x['adres_kaynak'] = 'Google Haritalar'
         x['urun_var'] = bool(t.get('kanal') or t.get('isim'))
+        if not x['urun_var'] and t['ad'] in IGP and not (IGP[t['ad']] == 5 and x.get('igp') is not None):
+            x['igp'] = IGP[t['ad']]      # Instagram'daki son paylaşımlarının fotoğrafları data/merter_ig_<igp>.bin içinde
         x.setdefault('kanit', 'yok')
         x['kim'] = kim.most_common()
         x['ornek'] = ornek

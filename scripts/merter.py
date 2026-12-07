@@ -4,7 +4,7 @@
 İki tür kanıt:
 - isim: rakibin ürün adında toptancının markası geçiyor (ör. Ferell "We11 Boyfriend Kot"). Sayılar her gün katalogdan yeniden hesaplanır.
 - foto: Telegram toptancısının paylaştığı fotoğraf ile rakipteki ürün aynı çekim/aynı ürün (elle tek tek kontrol edildi, data/merter_kanit.json).
-Adres ve iletişim bilgileri firmaların kendi sitelerinden / harita kayıtlarından alındı (2 Aralık 2026).
+Adres ve iletişim bilgileri firmaların kendi sitelerinden / harita kayıtlarından alındı (2 Aralık 2026); konumlar Google Haritalar kayıtlarından (7 Aralık 2026, data/merter_konum.json, telefonla eşleştirildi).
 Çıktı: data/merter.bin (şifreli) — site "Merter" sayfası okur.
 """
 import base64, glob, io, json, os, re, sys, collections
@@ -170,6 +170,63 @@ def kucuk(b64, px=200, q=62):
         return None
 
 
+KAT = [('Sweat / hoodie', r'sweat|hoodie|kap[uü][sş]on'), ('Eşofman / takım', r'e[sş]ofman|tak[ıi]m'), ('Tişört', r't-?shirt|ti[sş][oö]rt|\btee\b'),
+       ('Polo', r'\bpolo\b'), ('Gömlek', r'g[oö]mlek|overshirt'), ('Triko / kazak', r'triko|kazak|h[ıi]rka|[oö]rme|selanik'),
+       ('Jean', r'\bjean|\bkot\b|denim'), ('Pantolon', r'pantolon|jogger|baggy|pileli|chino|ispanyol'), ('Şort', r'[sş]ort\b|bermuda'),
+       ('Mont / ceket / kaban', r'mont|ceket|kaban|parka|yelek|tren[cç]|bomber|deri ceket'), ('Ayakkabı', r'ayakkab|sneaker|bot\b|loafer')]
+
+
+def kategori(*metinler):
+    for t in metinler:
+        t = (t or '').lower()
+        for ad, rx in KAT:
+            if re.search(rx, t):
+                return ad
+    return None
+
+
+def urun_galerisi(o, U, UK, T, rows, sh):
+    """Toptancının sattığı ürünler (site Merter sayfasında "Neler satıyor"): Telegram toptancısında kanaldaki son ürünler,
+    markası rakiplerde geçen toptancıda rakiplerdeki o markalı ürünler. Kategori sayıları da (ürün yazısından; yazı yoksa
+    rakiplerdeki en benzer ürünlerin adından). Ayrı dosya: data/merter_urun.bin (sayfa toptancı açılınca yükler)."""
+    son = {r['id']: r for r in tg.sonuclar(o)}
+    out = {}
+    for t in T:
+        kanal = t.get('kanal'); g = {'kat': collections.Counter(), 'urun': [], 'kaynak': ''}
+        if kanal:
+            gor = set(); hepsi = sorted((u for u in U.values() if u['kanal'] == kanal), key=lambda u: u['tarih'] or '', reverse=True)
+            for u in hepsi:
+                key = UK.get(u['post'].replace('https://t.me/', '').replace('/', '/', 1)) or u['id']
+                if key in gor:
+                    continue
+                gor.add(key)
+                r = son.get(u['id'], {})
+                benz = [b.get('urun') for b in (r.get('benzer') or [])[:3]] if isinstance(r.get('benzer'), list) else []
+                kat = kategori(r.get('ozet'), u.get('metin'), *benz)
+                g['kat'][kat or 'Diğer'] += 1
+                if len(g['urun']) < 30 and u.get('fotolar'):
+                    g['urun'].append({'g': kucuk(u['fotolar'][0]), 'k': kat, 't': (u['tarih'] or '')[:10], 'p': u['post']})
+            g['kaynak'] = 'tg'
+        elif t.get('isim'):
+            rx = re.compile(t['isim'], re.I); gor = set()
+            for r in sorted((r for r in rows if rx.search(r['u']) and t['ad'].lower() not in r['m'].lower()), key=lambda r: r['u']):
+                ad = re.sub(r'(?i)\s*-?\s*(siyah|beyaz|lacivert|gri|bej|krem|antrasit|haki|kahve|mavi|ekru|indigo|vizon)\b.*$', '', r['u'])
+                g['kat'][kategori(r['u']) or 'Diğer'] += 1
+                if ad.lower() in gor or not sh.get(r['l']) or len(g['urun']) >= 30:
+                    continue
+                gor.add(ad.lower())
+                g['urun'].append({'g': sh[r['l']], 'k': kategori(r['u']), 'a': r['u'][:60], 'm': r['m'], 'f': r.get('f'), 'l': r['l']})
+            g['kaynak'] = 'isim'
+        if g['urun'] or g['kat']:
+            g['kat'] = g['kat'].most_common()
+            out[t['ad']] = g
+    open(os.path.join(DATA, 'merter_urun.bin'), 'wb').write(tg.sifrele(out, o))
+    print('ürün galerisi:', {k: len(v['urun']) for k, v in out.items()})
+
+
+KONUM = json.load(open(os.path.join(DATA, 'merter_konum.json'))) if os.path.exists(os.path.join(DATA, 'merter_konum.json')) else {}
+
+
 def main():
     o = tg.ozel_anahtar()
     rows = []
@@ -271,10 +328,17 @@ def main():
                     y['uid'] = UK[post_]          # Kâr analizindeki aynı ürün (toptan fiyatı oradan gelir)
             x['satan'].append(y)
         x['tfo'] = ['data:image/jpeg;base64,' + k for k in tfo]
+        kn = KONUM.get(t['ad'])
+        if kn and kn.get('lat'):          # Google Haritalar kaydı (konum, harita linki; adres yoksa oradan)
+            x['lat'], x['lon'], x['gurl'] = kn['lat'], kn['lon'], kn.get('url')
+            if not x.get('adres') and kn.get('adres'):
+                x['adres'] = kn['adres']; x['adres_kaynak'] = 'Google Haritalar'
+        x['urun_var'] = bool(t.get('kanal') or t.get('isim'))
         x.setdefault('kanit', 'yok')
         x['kim'] = kim.most_common()
         x['ornek'] = ornek
         out.append(x)
+    urun_galerisi(o, U, UK, rehber(), rows, sh)
     veri = {'tarih': (dt.datetime.now(dt.timezone.utc).replace(tzinfo=None) + dt.timedelta(hours=3)).date().isoformat(), 'toptanci': out, 'ipucu': IPUCU, 'ayakkabi': AYAKKABI, 'bolge': BOLGE}
     open(os.path.join(DATA, 'merter.bin'), 'wb').write(tg.sifrele(veri, o))
     for x in out:

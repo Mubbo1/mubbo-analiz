@@ -23,7 +23,7 @@ jobs:
         run: |
           git config user.name "mubbo-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/merter_foto.bin data/merter.bin
+          git add data/merter_foto.bin data/merter.bin data/merter_urun.bin
           git diff --cached --quiet && exit 0
           git commit -m "Merter: toptancı-satıcı fotoğrafları karşılaştırıldı"
           for i in 1 2 3; do git pull --rebase -X theirs && git push && exit 0; sleep 5; done

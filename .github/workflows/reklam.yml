@@ -12,6 +12,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: reklam
@@ -50,3 +51,8 @@ jobs:
           git commit -m "Rakip reklamları toplandı"
           for i in 1 2 3; do git pull --rebase -X theirs && git push && exit 0; sleep 5; done
           exit 1
+      - name: Siteye işle (yeni reklamlar ve yayın durumu)
+        if: ${{ github.event.inputs.deneme == '' || github.event.inputs.deneme == null }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST repos/${{ github.repository }}/actions/workflows/reklam-site.yml/dispatches -f ref=main || true

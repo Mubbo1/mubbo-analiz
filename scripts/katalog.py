@@ -41,6 +41,11 @@ MARKALAR = [  # anahtar, marka, site, altyapı
     ('bybasicman', 'ByBasicMan', 'https://www.bybasicman.com', 'tsoft'),
 ]
 from takip import TAKIP
+from artifact_tel import aksesuar   # çorap, iç çamaşırı, çanta, kemer, takı, şapka, parfüm...: siteye hiç girmez
+STOK = '--stok' in sys.argv          # stok kontrolü: yalnız tükenen/kaldırılan ürünleri çıkarır, fiyatı tazeler (yeni ürün eklemez)
+if STOK:
+    sys.argv.remove('--stok')
+TASIMA_GUN = 3                       # açılamayan sayfadaki ürün en çok 3 gün önceki kayıttan taşınır; sonra çıkarılır
 KADIN = re.compile(r'kad[ıi]n|bayan|elbise|\betek\b|bluz|crop|tayt|\bbody\b|büstiyer|mad girls|\bmg\d|kız', re.I)
 UA = yu.UA
 
@@ -208,7 +213,9 @@ def onceki_ile_tamamla(key, rows, okunamayan):
     except Exception as e:
         print('  önceki katalog okunamadı:', e, flush=True); return rows, 0
     var = {yu.norm(r['l']) for r in rows}
-    ek = [dict(r, eski=1) for r in eski if r.get('l') and yu.norm(r['l']) in okunamayan and yu.norm(r['l']) not in var]
+    sinir = (dt.datetime.utcnow() - dt.timedelta(days=TASIMA_GUN)).strftime('%Y-%m-%d')
+    ek = [dict(r, eski=1, gs=r.get('gs') or sinir) for r in eski if r.get('l') and yu.norm(r['l']) in okunamayan and yu.norm(r['l']) not in var
+          and (r.get('gs') or sinir) >= sinir]
     return rows + ek, len(ek)
 
 
@@ -280,6 +287,11 @@ def kucuk_gorsel(url):
     return 'data:image/webp;base64,' + base64.b64encode(o.getvalue()).decode()
 
 
+def tg_coz(yol):
+    import tg_eslestir as tg
+    return tg.coz(yol, tg.ozel_anahtar())
+
+
 def sifrele(obj):
     from cryptography.hazmat.primitives import hashes, serialization
     from cryptography.hazmat.primitives.asymmetric import padding
@@ -341,6 +353,8 @@ def main():
                 rows, n_ek = onceki_ile_tamamla(key, rows, harita.okunamayan)
                 if n_ek: print(f'  {key}: {len(harita.okunamayan)} sayfa açılamadı; {n_ek} ürün önceki katalogdan alındı', flush=True)
             rows = [r for r in rows if r.get('u') and r.get('l') and not KADIN.search((r.get('u') or '') + ' ' + (r.get('cat') or ''))]
+            n_aks = sum(1 for r in rows if aksesuar(r['u']))
+            rows = [r for r in rows if not aksesuar(r['u'])]
             uniq = {}
             for r in rows:
                 uniq.setdefault(yu.norm(r['l']), r)
@@ -356,6 +370,28 @@ def main():
                 raise RuntimeError('stokta ürün kalmadı görünüyor; eski katalog korundu')
             if stokyok:
                 print(f'  {key}: {stokyok} stokta olmayan ürün çıkarıldı', flush=True)
+            kp = os.path.join(DATA, 'katalog', key + '.bin')
+            try:
+                eski_k = tg_coz(kp)
+            except Exception:
+                eski_k = []
+            simdi = {yu.norm(r['l']) for r in rows}
+            cikan = sum(1 for r in eski_k if r.get('l') and yu.norm(r['l']) not in simdi)
+            if STOK:
+                # stok kontrolü: önceki katalogdaki ürünlerden hâlâ stokta olanlar kalır, fiyatları güncellenir; yeni ürün eklenmez
+                tazeler = {yu.norm(r['l']): r for r in rows}
+                out = []
+                for r in eski_k:
+                    t2 = tazeler.get(yu.norm(r.get('l') or ''))
+                    if t2 and not aksesuar(r.get('u') or ''):
+                        out.append(dict(r, f=t2['f'], e=t2['e'], gs=t2.get('gs') or bugun))
+                if eski_k and len(out) < len(eski_k) * 0.5:
+                    raise RuntimeError(f'stok kontrolünde {len(out)}/{len(eski_k)} ürün kaldı; eski katalog korundu')
+                open(kp, 'wb').write(sifrele(out))
+                durum['markalar'][key] = {**eski, 'marka': marka, 'urun': len(out), 'durum': 'ok', 'stok_kontrol': dt.datetime.utcnow().replace(microsecond=0).isoformat() + 'Z',
+                                          'cikan': cikan, 'stokyok': stokyok, 'aks': n_aks}
+                print(f'{key}: stok kontrolü {len(eski_k)} -> {len(out)} ({cikan} çıktı)', flush=True)
+                continue
             # yeni ürünlerin görselleri (en fazla 1000 / marka / gün)
             yeni = [r for r in rows if lh(r['l']) not in var and r.get('gurl')]
             def g(r):
@@ -367,7 +403,7 @@ def main():
                 for l, d in ex.map(g, yeni[:1000]):
                     if d:
                         yeni_gorsel[l] = d; var.add(lh(l))
-            out = [dict({'m': marka, 'u': r['u'], 'f': r['f'], 'e': r['e'], 'l': r['l']}, **({'k': 1} if r.get('kur') else {}),
+            out = [dict({'m': marka, 'u': r['u'], 'f': r['f'], 'e': r['e'], 'l': r['l'], 'gs': r.get('gs') or bugun}, **({'k': 1} if r.get('kur') else {}),
                         **({'g': r['gurl']} if r.get('gurl') else {})) for r in rows]
             emb_is[key] = [[r['l'], r.get('gurl')] for r in rows]
             if alt == 'ticimax' and not any(r.get('usd') for r in rows):
@@ -376,11 +412,17 @@ def main():
                           open(os.path.join(DATA, 'kur_ref_' + refkey(site) + '.json'), 'w'))
             open(os.path.join(DATA, 'katalog', key + '.bin'), 'wb').write(sifrele(out))
             satis_tahmini(key, marka, tum_rows, bugun)
-            durum['markalar'][key] = {'marka': marka, 'urun': len(out), 'tarih': bugun, 'durum': 'ok', 'sure': round(time.time() - t0), 'yeni_gorsel': len([r for r in yeni[:1000] if r['l'] in yeni_gorsel])}
+            durum['markalar'][key] = {'marka': marka, 'urun': len(out), 'tarih': bugun, 'durum': 'ok', 'sure': round(time.time() - t0), 'yeni_gorsel': len([r for r in yeni[:1000] if r['l'] in yeni_gorsel]),
+                                      'stok_kontrol': dt.datetime.utcnow().replace(microsecond=0).isoformat() + 'Z', 'cikan': cikan, 'stokyok': stokyok, 'aks': n_aks}
             print(f'{key}: {len(out)} ürün', flush=True)
         except Exception as e:
             durum['markalar'][key] = {**eski, 'marka': marka, 'durum': 'hata', 'hata': str(e)[:160], 'hata_tarih': bugun}
             print(f'{key}: HATA {type(e).__name__} {str(e)[:100]}', flush=True)
+    if STOK:
+        durum['stok_son'] = dt.datetime.utcnow().replace(microsecond=0).isoformat() + 'Z'
+        json.dump(durum, open(dp, 'w'), ensure_ascii=False, indent=0)
+        print('Stok kontrolü bitti:', sum(m.get('urun') or 0 for m in durum['markalar'].values()), 'ürün stokta')
+        return
     if yeni_gorsel:
         os.makedirs(os.path.join(DATA, 'kimg_ek'), exist_ok=True)
         ad = dt.datetime.utcnow().strftime('%Y%m%d%H%M') + '.json'
@@ -394,6 +436,7 @@ def main():
         lp = os.path.join(DATA, 'satis_gun.json'); ls = json.load(open(lp)) if os.path.exists(lp) else []
         json.dump(ls + [ad], open(lp, 'w'))
     durum['son'] = dt.datetime.utcnow().replace(microsecond=0).isoformat() + 'Z'
+    durum['stok_son'] = durum['son']
     json.dump(durum, open(dp, 'w'), ensure_ascii=False, indent=0)
     json.dump(sorted(var), open(vp, 'w'), separators=(',', ':'))
     print('Bitti:', sum(1 for m in durum['markalar'].values() if m.get('durum') == 'ok'), 'marka güncel,', len(yeni_gorsel), 'yeni görsel')

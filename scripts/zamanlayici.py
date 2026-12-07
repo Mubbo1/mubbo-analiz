@@ -10,7 +10,7 @@ ISLER = [
     ('sabah-ozet.yml', 'gun', '06:00'), ('hafta-rapor.yml', 'pzt', '06:10'),
     ('banka.yml', 'pzt', '12:20'), ('puan.yml', 'gun', '16:20'),
     ('reklam.yml', 'dk', 180), ('telegram.yml', 'dk', 180), ('saglik.yml', 'dk', 360),
-    ('yeni-urun.yml', 'dk', 60), ('tg-takip.yml', 'dk', 15),
+    ('yeni-urun.yml', 'dk', 60), ('stok.yml', 'dk', 240), ('tg-takip.yml', 'dk', 15),
 ]
 def son(f):
     o = subprocess.run(['gh', 'api', f'repos/{R}/actions/workflows/{f}/runs?per_page=1',

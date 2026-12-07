@@ -1,0 +1,42 @@
+name: Rakip stok kontrolü
+
+# 4 saatte bir: rakiplerin sitesinden kalkan ya da stoğu biten ürünler sitenin her yerinden çıkarılır, fiyatlar tazelenir.
+# Yeni ürün eklemez (o iş günlük katalog taramasında). Claude kullanmaz, ücretsizdir.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: katalog
+  cancel-in-progress: false
+
+jobs:
+  stok:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    steps:
+      - uses: actions/checkout@v4
+      - name: Gerekli paketler
+        run: pip install --quiet cryptography pillow
+      - name: Stok kontrolü
+        env:
+          MUBBO_SIFRE: ${{ secrets.MUBBO_SIFRE }}
+        run: |
+          python3 scripts/katalog.py --stok
+          python3 scripts/site_paket.py katalog || true
+          python3 scripts/merter.py || true
+          python3 scripts/stok_temizle.py || true
+      - name: Kaydet
+        run: |
+          git config user.name "mubbo-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/katalog data/katalog_durum.json
+          [ -f data/katalog_site.bin ] && git add data/katalog_site.bin
+          [ -f data/merter.bin ] && git add data/merter.bin data/merter_urun.bin
+          [ -f data/stok_temizlik.json ] && git add data/stok_temizlik.json data/yeni_urunler.bin data/tg_sonuc.bin data/tg_toptan.bin data/tg_liste.bin data/tg_k data/tg_gorsel
+          git diff --cached --quiet && exit 0
+          git commit -m "Rakip stok kontrolü"
+          for i in 1 2 3 4 5; do git pull --rebase -X theirs && git push && exit 0; sleep 7; done
+          exit 1

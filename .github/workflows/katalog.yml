@@ -39,6 +39,7 @@ jobs:
         run: |
           python3 scripts/site_paket.py katalog || true
           python3 scripts/merter.py || true
+          python3 scripts/stok_temizle.py || true
           # tek marka için elle çalıştırılınca günlük geçmişe işlenmez (o günün tam taramasını bozmasın)
           if [ -z "${{ github.event.inputs.markalar }}" ]; then python3 scripts/gecmis.py || true; fi
       - name: Kaydet
@@ -49,6 +50,7 @@ jobs:
           [ -f data/katalog_site.bin ] && git add data/katalog_site.bin
           [ -f data/merter.bin ] && git add data/merter.bin data/merter_urun.bin
           [ -f data/satis_toplu.bin ] && git add data/satis_toplu.bin
+          [ -f data/stok_temizlik.json ] && git add data/stok_temizlik.json data/yeni_urunler.bin data/tg_sonuc.bin data/tg_toptan.bin data/tg_liste.bin data/tg_k data/tg_gorsel
           [ -d data/gecmis ] && git add data/gecmis data/degisim.bin
           [ -d data/satis ] && git add data/satis
           [ -d data/satis_gun ] && git add data/satis_gun data/satis_gun.json

@@ -56,51 +56,59 @@ def link(x, n=40):
 
 
 def mesaj():
-    """Sade günlük rapor: önce 4 satırlık özet, sonra yalnız önemli olanlar."""
+    """Çok sade günlük özet: kısa cümleler, her bölümde en fazla 3 satır, uzun ürün listesi yok."""
     o = t.ozel_anahtar(); d = t.coz(os.path.join(DATA, 'degisim.bin'), o)
     gl = d.get('gunluk') or [{}]; son = gl[-1]; gun_ = d['tarih']
     sup = set(d.get('supheli') or [])
     bugun = (dt.datetime.utcnow() + dt.timedelta(hours=3)).date()
-    veri = dt.date.fromisoformat(gun_)
-    s = [f'<b>📊 Rakip Raporu · {bugun.day} {AY[bugun.month]} {GUNLER[bugun.weekday()]}</b>']
-    gecikme = (bugun - veri).days
+    gecikme = (bugun - dt.date.fromisoformat(gun_)).days
+    s = [f'<b>📊 Rakip Özeti · {bugun.day} {AY[bugun.month]} {GUNLER[bugun.weekday()]}</b>']
     if gecikme > 1:
-        s.append(f'⚠️ <b>Rakip siteleri {gecikme - 1} gündür taranamadı.</b> Aşağıdaki rakamlar {gun(gun_)} tarihli; tarama düzelince güncel rapor gelir.')
-    s += ['', f'<b>{"Dün" if gecikme <= 1 else gun(gun_)} rakiplerde:</b>',
-          f'• {son.get("dus", 0)} ürün indirime girdi, {son.get("art", 0)} ürüne zam geldi',
-          f'• {son.get("yeni", 0)} yeni ürün eklendi, {son.get("bitti", 0)} ürün tükendi']
-    # toplu kampanya
-    tp = [x for x in d.get('toplu', []) if x['gun'] == gun_]
-    if tp:
-        s += ['', '<b>📣 Kampanya başlatanlar</b>']
-        for x in tp:
-            if x['tur'] == 'tek':
-                s.append(f'• {e(x["m"])}: {x["n"]} ürünü {tl(x["fiyat"])} yaptı')
-            else:
-                s.append(f'• {e(x["m"])}: {x["n"]} ürüne ortalama %{abs(x["orta"]):.0f} {"indirim" if x["tur"] == "dus" else "zam"}')
+        s += ['', f'⚠️ Rakip siteleri {gecikme - 1} gündür taranamadı. Bilgiler {gun(gun_)} tarihli.']
+    s += ['', f'<b>{"Dün" if gecikme <= 1 else gun(gun_) + " günü"} rakipler:</b>',
+          f'🔻 {son.get("dus", 0)} ürünü indirime soktu',
+          f'🔺 {son.get("art", 0)} ürüne zam yaptı',
+          f'🆕 {son.get("yeni", 0)} yeni ürün ekledi',
+          f'❌ {son.get("bitti", 0)} ürünü tükendi']
     # en çok satanlar
     try:
         st = t.coz(os.path.join(DATA, 'satis_toplu.bin'), o); gg = [g for g in st['gunler'] if g]
-        sg = sorted([x for x in gg[-1] if x['marka'] not in sup and x['marka'] not in ('Tudors', 'Tommylife', 'Aura Moda')], key=lambda x: -x['adet'])[:5]
+        sg = sorted([x for x in gg[-1] if x['marka'] not in sup and x['marka'] not in ('Tudors', 'Tommylife', 'Aura Moda')], key=lambda x: -x['adet'])[:3]
         if sg:
-            s += ['', '<b>🏆 En çok satan rakipler</b> (stoktaki azalmaya göre tahmin)']
+            s += ['', '<b>🏆 En çok satan rakipler</b>']
             for i, x in enumerate(sg, 1):
-                s.append(f'{i}. <b>{e(x["marka"])}</b>: yaklaşık {say(x["adet"])} adet sattı')
+                s.append(f'{i}. {e(x["marka"])}: {say(x["adet"])} adet')
+            s += ['', '<b>🔥 Onların en çok satan ürünü</b>']
+            for x in sg:
                 en = next((y for y in (x.get('en_cok') or []) if not aksesuar(y[0])), None)
                 if en and en[0]:
-                    s.append(f'    En çok satan ürünü: {e(kisa(en[0], 40))} ({tl(en[2])})')
+                    s.append(f'• {e(x["marka"])}: {e(kisa(en[0], 34))}, {tl(en[2])}')
     except Exception as ex:
         print('satış okunamadı:', ex)
-    # indirim / zam
-    dus = kac_kez([x for x in d.get('dus', []) if x.get('tarih') == gun_], 5)
+    # indirim ve zam: marka bazında tek satır
+    def marka_ozet(lst):
+        m = {}
+        for x in lst:
+            v = m.setdefault(x['m'], [0, 0]); v[0] += 1; v[1] = max(v[1], abs(x['yuzde']))
+        return sorted(m.items(), key=lambda z: -z[1][0])[:3]
+    dus = marka_ozet([x for x in d.get('dus', []) if x.get('tarih') == gun_])
     if dus:
-        s += ['', '<b>🔻 En büyük indirimler</b>']
-        s += [f'• {e(x["m"])}: {link(x)}\n    {tl(x["onceki"])} → <b>{tl(x["yeni"])}</b> (%{abs(x["yuzde"]):.0f} indirim)' for x in dus]
-    art = kac_kez([x for x in d.get('art', []) if x.get('tarih') == gun_], 3)
+        s += ['', '<b>🔻 İndirim yapanlar</b>']
+        s += [f'• {e(m)}: {n} ürüne indirim (en fazla %{y:.0f})' for m, (n, y) in dus]
+    art = marka_ozet([x for x in d.get('art', []) if x.get('tarih') == gun_])
     if art:
-        s += ['', '<b>🔺 En büyük zamlar</b>']
-        s += [f'• {e(x["m"])}: {link(x)}\n    {tl(x["onceki"])} → <b>{tl(x["yeni"])}</b> (%{abs(x["yuzde"]):.0f} zam)' for x in art]
-    bl = [s]
+        s += ['', '<b>🔺 Zam yapanlar</b>']
+        s += [f'• {e(m)}: {n} ürüne zam (en fazla %{y:.0f})' for m, (n, y) in art]
+    tp = [x for x in d.get('toplu', []) if x['gun'] == gun_]
+    if tp:
+        s += ['', '<b>📣 Kampanya başlatanlar</b>']
+        s += [f'• {e(x["m"])}: {x["n"]} ürünü {tl(x["fiyat"])} yaptı' if x['tur'] == 'tek' else
+              f'• {e(x["m"])}: {x["n"]} ürüne {"indirim" if x["tur"] == "dus" else "zam"}' for x in tp[:3]]
+    # tükenmek üzere
+    hz = kac_kez(d.get('hizli', []), 3, 1)
+    if hz:
+        s += ['', '<b>⏳ Rakipte bitmek üzere</b>']
+        s += [f'• {e(x["m"])}: {link(x, 34)}, {x["stok"]:.0f} adet kaldı' for x in hz]
     # kâr alarmı
     try:
         import kar as K
@@ -112,35 +120,14 @@ def mesaj():
             for r in L:
                 if r.get('grup') or r['id'] not in fiy or str(r.get('tarih', '')) < sinir: continue
                 rk = K.rakip_fiyat(r); sf = K.oneri(fiy[r['id']], rk); net, yz = K.kar(fiy[r['id']], sf)
-                if yz >= esik: al.append((yz, net, sf, r, rk))
+                if yz >= esik: al.append((net, r))
             if al:
-                bl.append([f'<b>💸 Kârlı yeni toptancı ürünleri</b> (kâr oranı %{esik} üstü)'] +
-                          [f'• {e(r["toptanci"])}: <a href="{e(r["post"])}">{e(kisa(r.get("ozet") or (r.get("metin") or "").strip().split(chr(10))[0] or "ürün", 40))}</a>\n    Alış {tl(fiy[r["id"]])}, satış {tl(sf)} → <b>{tl(net)} kâr</b>'
-                           for yz, net, sf, r, rk in sorted(al, key=lambda x: -x[1])[:5]])
+                s += ['', '<b>💸 Kârlı yeni toptancı ürünü</b>']
+                s += [f'• {e(r["toptanci"])}: <a href="{e(r["post"])}">{e(kisa(r.get("ozet") or "ürün", 30))}</a>, {tl(net)} kâr' for net, r in sorted(al, key=lambda x: -x[0])[:3]]
     except Exception as ex:
         print('kâr alarmı:', ex)
-    # stok + yeni
-    s = []
-    hz = kac_kez(d.get('hizli', []), 5)
-    if hz:
-        s += ['<b>⏳ Rakipte tükenmek üzere</b> (çok satıyor, stoğu az)']
-        s += [f'• {e(x["m"])}: {link(x)} {tl(x["f"])}\n    {x["stok"]:.0f} adet kaldı, günde {x["gunluk"]:.0f} satıyor' for x in hz]
-    ys = d.get('yeni_son', [])
-    if ys:
-        my = {}
-        for x in ys: my[x['m']] = my.get(x['m'], 0) + 1
-        s += ['', '<b>🆕 Yeni ürün ekleyenler</b>', ', '.join(f'{e(m)} {n}' for m, n in sorted(my.items(), key=lambda z: -z[1])[:6])]
-    s += ['', f'<a href="{SITE}">Tüm ayrıntılar sitede →</a>']
-    bl.append(s)
-    out, cur = [], ''
-    for b in bl:
-        txt = '\n'.join(b)
-        if cur and len(cur) + len(txt) + 2 > 3900:
-            out.append(cur); cur = txt
-        else:
-            cur = (cur + '\n\n' + txt) if cur else txt
-    if cur: out.append(cur)
-    return out
+    s += ['', f'<a href="{SITE}">Ayrıntılar sitede →</a>']
+    return ['\n'.join(s)]
 
 
 def main(uret=None):

@@ -169,7 +169,11 @@ def harita(site):
     urls = sorted(yu.sitemap(host))
     out = []
     hatali = []
+    atlanan = []
+    son_an = time.time() + 30 * 60   # bir site en fazla 30 dakika (Voltaj takılınca bütün katalog işi iptal oluyordu)
     def bir(u, yavas=False):
+        if not yavas and time.time() > son_an:
+            atlanan.append(u); return None
         try:
             if yavas: time.sleep(0.6)
             r = yu.urun_sayfasi(u)
@@ -190,15 +194,23 @@ def harita(site):
             if r:
                 out.append(r)
     # site çok istek gelince engelliyorsa (By London, Tarz Yeri): okunamayanlar yavaşça bir kez daha denenir
-    harita.okunamayan = set()
-    if hatali and len(hatali) > len(urls[:6000]) * 0.2:
+    harita.okunamayan = {yu.norm(u) for u in atlanan + (hatali if atlanan else [])}
+    if atlanan:
+        print(f'  {host}: 30 dakika doldu, {len(atlanan)} sayfaya bakılmadı; onlar için önceki katalog kullanılacak', flush=True)
+    if hatali and not atlanan and len(hatali) > len(urls[:6000]) * 0.2:
         print(f'  {host}: {len(hatali)} sayfa okunamadı, yavaş tekrar deneniyor', flush=True)
+        # en fazla 15 dakika: Voltaj 14 Aralık'ta saatlerce takılıp tüm katalog işini iptal ettirdi (rapor 11 Aralık'ta kaldı)
+        bitis = time.time() + 15 * 60
+        def yavas(u):
+            return bir(u, True) if time.time() < bitis else None
         with cf.ThreadPoolExecutor(2) as ex:
-            for u, r in zip(hatali, ex.map(lambda u: bir(u, True), hatali)):
+            for u, r in zip(hatali, ex.map(yavas, hatali)):
                 if r:
                     out.append(r)
                 else:
                     harita.okunamayan.add(yu.norm(u))
+        if time.time() >= bitis:
+            print(f'  {host}: yavaş deneme 15 dakikada kesildi; okunamayanlar için önceki katalog kullanılacak', flush=True)
     return out
 
 

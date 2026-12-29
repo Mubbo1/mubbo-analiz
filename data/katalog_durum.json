@@ -2,13 +2,13 @@
 "markalar": {
 "outfitman": {
 "marka": "Outfit-Man",
-"urun": 405,
+"urun": 403,
 "tarih": "2026-12-29",
 "durum": "ok",
 "sure": 8,
 "yeni_gorsel": 0,
-"stok_kontrol": "2026-12-29T06:06:38Z",
-"cikan": 0,
+"stok_kontrol": "2026-12-29T10:06:24Z",
+"cikan": 2,
 "stokyok": 0,
 "aks": 3
 },
@@ -19,7 +19,7 @@
 "durum": "ok",
 "sure": 1,
 "yeni_gorsel": 0,
-"stok_kontrol": "2026-12-29T06:06:43Z",
+"stok_kontrol": "2026-12-29T10:06:30Z",
 "cikan": 0,
 "stokyok": 0,
 "aks": 0
@@ -31,7 +31,7 @@
 "durum": "ok",
 "sure": 3,
 "yeni_gorsel": 0,
-"stok_kontrol": "2026-12-29T06:06:41Z",
+"stok_kontrol": "2026-12-29T10:06:28Z",
 "cikan": 0,
 "stokyok": 10,
 "aks": 0
@@ -43,21 +43,21 @@
 "durum": "ok",
 "sure": 8,
 "yeni_gorsel": 0,
-"stok_kontrol": "2026-12-29T06:07:59Z",
+"stok_kontrol": "2026-12-29T10:08:08Z",
 "cikan": 0,
 "stokyok": 7,
 "aks": 7
 },
 "madmext": {
 "marka": "Madmext",
-"urun": 4798,
+"urun": 4795,
 "tarih": "2026-12-29",
 "durum": "ok",
 "sure": 132,
 "yeni_gorsel": 0,
-"stok_kontrol": "2026-12-29T06:01:21Z",
-"cikan": 0,
-"stokyok": 656,
+"stok_kontrol": "2026-12-29T10:00:24Z",
+"cikan": 3,
+"stokyok": 659,
 "aks": 56
 },
 "ferell": {
@@ -67,7 +67,7 @@
 "durum": "ok",
 "sure": 7,
 "yeni_gorsel": 1,
-"stok_kontrol": "2026-12-29T05:59:04Z",
+"stok_kontrol": "2026-12-29T09:58:00Z",
 "cikan": 0,
 "stokyok": 56,
 "aks": 0
@@ -79,7 +79,7 @@
 "durum": "ok",
 "sure": 1,
 "yeni_gorsel": 0,
-"stok_kontrol": "2026-12-29T06:06:41Z",
+"stok_kontrol": "2026-12-29T10:06:30Z",
 "cikan": 0,
 "stokyok": 0,
 "aks": 0
@@ -91,46 +91,46 @@
 "durum": "ok",
 "sure": 46,
 "yeni_gorsel": 0,
-"stok_kontrol": "2026-12-29T06:06:19Z",
+"stok_kontrol": "2026-12-29T10:06:06Z",
 "cikan": 0,
 "stokyok": 0,
 "aks": 32
 },
 "forer": {
 "marka": "Forer Wear",
-"urun": 84,
+"urun": 83,
 "tarih": "2026-12-29",
 "durum": "ok",
 "sure": 14,
 "yeni_gorsel": 0,
-"stok_kontrol": "2026-12-29T06:07:52Z",
-"cikan": 0,
-"stokyok": 139,
+"stok_kontrol": "2026-12-29T10:07:59Z",
+"cikan": 1,
+"stokyok": 140,
 "aks": 28
 },
 "nomarc": {
 "marka": "NOMARC",
-"urun": 2047,
+"urun": 2043,
 "tarih": "2026-12-29",
 "durum": "ok",
 "sure": 74,
 "yeni_gorsel": 0,
-"stok_kontrol": "2026-12-29T06:04:32Z",
-"cikan": 0,
-"stokyok": 762,
+"stok_kontrol": "2026-12-29T10:04:01Z",
+"cikan": 4,
+"stokyok": 764,
 "aks": 200
 },
 "flaw": {
 "marka": "Flaw Wear",
-"urun": 609,
+"urun": 608,
 "tarih": "2026-12-29",
 "durum": "ok",
 "sure": 12,
 "yeni_gorsel": 0,
-"stok_kontrol": "2026-12-29T06:06:31Z",
+"stok_kontrol": "2026-12-29T10:06:17Z",
 "cikan": 1,
 "stokyok": 0,
-"aks": 120
+"aks": 121
 },
 "deepsea": {
 "marka": "DeepSEA",
@@ -139,7 +139,7 @@
 "durum": "ok",
 "sure": 186,
 "yeni_gorsel": 0,
-"stok_kontrol": "2026-12-29T06:10:43Z",
+"stok_kontrol": "2026-12-29T10:11:15Z",
 "cikan": 0,
 "stokyok": 489,
 "aks": 166
@@ -151,20 +151,20 @@
 "durum": "ok",
 "sure": 20,
 "yeni_gorsel": 5,
-"stok_kontrol": "2026-12-29T06:04:50Z",
+"stok_kontrol": "2026-12-29T10:04:27Z",
 "cikan": 0,
 "stokyok": 0,
 "aks": 24
 },
 "semih": {
 "marka": "Semih Kurtulmuş",
-"urun": 296,
+"urun": 290,
 "tarih": "2026-12-29",
 "durum": "ok",
 "sure": 6,
 "yeni_gorsel": 5,
-"stok_kontrol": "2026-12-29T05:59:08Z",
-"cikan": 0,
+"stok_kontrol": "2026-12-29T09:58:04Z",
+"cikan": 6,
 "stokyok": 0,
 "aks": 73
 },
@@ -175,7 +175,7 @@
 "durum": "ok",
 "sure": 24,
 "yeni_gorsel": 0,
-"stok_kontrol": "2026-12-29T06:07:41Z",
+"stok_kontrol": "2026-12-29T10:07:45Z",
 "cikan": 0,
 "stokyok": 48,
 "aks": 4
@@ -187,7 +187,7 @@
 "durum": "ok",
 "sure": 65,
 "yeni_gorsel": 2,
-"stok_kontrol": "2026-12-29T06:07:17Z",
+"stok_kontrol": "2026-12-29T10:07:23Z",
 "cikan": 0,
 "stokyok": 18,
 "aks": 0
@@ -199,21 +199,21 @@
 "durum": "ok",
 "sure": 131,
 "yeni_gorsel": 0,
-"stok_kontrol": "2026-12-29T06:03:26Z",
+"stok_kontrol": "2026-12-29T10:02:46Z",
 "cikan": 0,
 "stokyok": 3418,
 "aks": 40
 },
 "ketench": {
 "marka": "Ketench",
-"urun": 1084,
+"urun": 1081,
 "tarih": "2026-12-29",
 "durum": "ok",
 "sure": 16,
 "yeni_gorsel": 0,
-"stok_kontrol": "2026-12-29T05:58:35Z",
-"cikan": 1,
-"stokyok": 18,
+"stok_kontrol": "2026-12-29T09:57:27Z",
+"cikan": 3,
+"stokyok": 3,
 "aks": 71
 },
 "livioferri": {
@@ -223,7 +223,7 @@
 "durum": "ok",
 "sure": 1,
 "yeni_gorsel": 0,
-"stok_kontrol": "2026-12-29T06:06:44Z",
+"stok_kontrol": "2026-12-29T10:06:31Z",
 "cikan": 0,
 "stokyok": 0,
 "aks": 11
@@ -235,10 +235,10 @@
 "durum": "ok",
 "sure": 40,
 "yeni_gorsel": 0,
-"stok_kontrol": "2026-12-29T06:05:31Z",
+"stok_kontrol": "2026-12-29T10:05:21Z",
 "cikan": 0,
 "stokyok": 0,
-"aks": 311
+"aks": 310
 },
 "badbear": {
 "marka": "Bad Bear",
@@ -247,7 +247,7 @@
 "durum": "ok",
 "sure": 5,
 "yeni_gorsel": 0,
-"stok_kontrol": "2026-12-29T06:10:49Z",
+"stok_kontrol": "2026-12-29T10:11:20Z",
 "cikan": 0,
 "stokyok": 36,
 "aks": 85
@@ -259,7 +259,7 @@
 "durum": "ok",
 "sure": 20,
 "yeni_gorsel": 0,
-"stok_kontrol": "2026-12-29T06:11:06Z",
+"stok_kontrol": "2026-12-29T10:11:39Z",
 "cikan": 0,
 "stokyok": 312,
 "aks": 92
@@ -271,7 +271,7 @@
 "durum": "ok",
 "sure": 2,
 "yeni_gorsel": 0,
-"stok_kontrol": "2026-12-29T06:11:08Z",
+"stok_kontrol": "2026-12-29T10:11:42Z",
 "cikan": 0,
 "stokyok": 0,
 "aks": 2
@@ -283,7 +283,7 @@
 "durum": "ok",
 "sure": 51,
 "yeni_gorsel": 0,
-"stok_kontrol": "2026-12-29T06:12:01Z",
+"stok_kontrol": "2026-12-29T10:12:39Z",
 "cikan": 0,
 "stokyok": 847,
 "aks": 58
@@ -295,7 +295,7 @@
 "durum": "ok",
 "sure": 13,
 "yeni_gorsel": 1,
-"stok_kontrol": "2026-12-29T06:12:13Z",
+"stok_kontrol": "2026-12-29T10:12:51Z",
 "cikan": 0,
 "stokyok": 703,
 "aks": 75
@@ -307,7 +307,7 @@
 "durum": "ok",
 "sure": 6,
 "yeni_gorsel": 0,
-"stok_kontrol": "2026-12-29T06:12:19Z",
+"stok_kontrol": "2026-12-29T10:12:56Z",
 "cikan": 0,
 "stokyok": 24,
 "aks": 183
@@ -319,7 +319,7 @@
 "durum": "ok",
 "sure": 6,
 "yeni_gorsel": 0,
-"stok_kontrol": "2026-12-29T06:12:25Z",
+"stok_kontrol": "2026-12-29T10:13:03Z",
 "cikan": 0,
 "stokyok": 0,
 "aks": 0
@@ -331,8 +331,8 @@
 "durum": "ok",
 "sure": 2,
 "yeni_gorsel": 0,
-"stok_kontrol": "2026-12-29T06:12:27Z",
-"cikan": 1,
+"stok_kontrol": "2026-12-29T10:13:04Z",
+"cikan": 0,
 "stokyok": 0,
 "aks": 10
 },
@@ -343,7 +343,7 @@
 "durum": "ok",
 "sure": 2,
 "yeni_gorsel": 0,
-"stok_kontrol": "2026-12-29T06:12:30Z",
+"stok_kontrol": "2026-12-29T10:13:06Z",
 "cikan": 0,
 "stokyok": 0,
 "aks": 25
@@ -355,7 +355,7 @@
 "durum": "ok",
 "sure": 2,
 "yeni_gorsel": 0,
-"stok_kontrol": "2026-12-29T06:12:34Z",
+"stok_kontrol": "2026-12-29T10:13:06Z",
 "cikan": 0,
 "stokyok": 0,
 "aks": 18
@@ -367,57 +367,57 @@
 "durum": "ok",
 "sure": 1,
 "yeni_gorsel": 0,
-"stok_kontrol": "2026-12-29T06:12:35Z",
+"stok_kontrol": "2026-12-29T10:13:07Z",
 "cikan": 0,
 "stokyok": 0,
 "aks": 0
 },
 "thechamp": {
 "marka": "The Champ",
-"urun": 719,
+"urun": 718,
 "tarih": "2026-12-29",
 "durum": "ok",
 "sure": 6,
 "yeni_gorsel": 0,
-"stok_kontrol": "2026-12-29T06:12:43Z",
-"cikan": 0,
+"stok_kontrol": "2026-12-29T10:13:13Z",
+"cikan": 1,
 "stokyok": 0,
 "aks": 9
 },
 "vamos": {
 "marka": "Vamos Clo",
-"urun": 1858,
+"urun": 1850,
 "tarih": "2026-12-29",
 "durum": "ok",
 "sure": 6,
 "yeni_gorsel": 0,
-"stok_kontrol": "2026-12-29T06:12:50Z",
-"cikan": 0,
+"stok_kontrol": "2026-12-29T10:13:16Z",
+"cikan": 8,
 "stokyok": 0,
 "aks": 1
 },
 "gangown": {
 "marka": "Gangown",
-"urun": 646,
+"urun": 644,
 "tarih": "2026-12-29",
 "durum": "ok",
 "sure": 104,
 "yeni_gorsel": 0,
-"stok_kontrol": "2026-12-29T06:14:08Z",
-"cikan": 0,
-"stokyok": 1670,
+"stok_kontrol": "2026-12-29T10:15:31Z",
+"cikan": 2,
+"stokyok": 1672,
 "aks": 284
 },
 "void": {
 "marka": "VOID TR",
-"urun": 399,
+"urun": 398,
 "tarih": "2026-12-29",
 "durum": "ok",
 "sure": 108,
 "yeni_gorsel": 1,
-"stok_kontrol": "2026-12-29T06:15:41Z",
-"cikan": 0,
-"stokyok": 2277,
+"stok_kontrol": "2026-12-29T10:17:27Z",
+"cikan": 1,
+"stokyok": 2278,
 "aks": 221
 },
 "wunder": {
@@ -427,9 +427,9 @@
 "durum": "ok",
 "sure": 123,
 "yeni_gorsel": 1,
-"stok_kontrol": "2026-12-29T06:17:14Z",
-"cikan": 1,
-"stokyok": 198,
+"stok_kontrol": "2026-12-29T10:19:26Z",
+"cikan": 0,
+"stokyok": 197,
 "aks": 205
 },
 "bylondon": {
@@ -443,7 +443,7 @@
 "cikan": 41,
 "stokyok": 38,
 "aks": 41,
-"hata": "47 ürün geldi (önceki 670); eski katalog korundu",
+"hata": "96 ürün geldi (önceki 670); eski katalog korundu",
 "hata_tarih": "2026-12-29"
 },
 "erdtrend": {
@@ -453,7 +453,7 @@
 "durum": "ok",
 "sure": 36,
 "yeni_gorsel": 0,
-"stok_kontrol": "2026-12-29T06:27:33Z",
+"stok_kontrol": "2026-12-29T10:30:35Z",
 "cikan": 0,
 "stokyok": 0,
 "aks": 1
@@ -465,21 +465,21 @@
 "durum": "ok",
 "sure": 106,
 "yeni_gorsel": 0,
-"stok_kontrol": "2026-12-29T06:28:18Z",
+"stok_kontrol": "2026-12-29T10:31:31Z",
 "cikan": 0,
 "stokyok": 0,
-"aks": 143
+"aks": 121
 },
 "tarzyeri": {
 "marka": "Tarz Yeri",
-"urun": 1945,
+"urun": 1940,
 "tarih": "2026-12-29",
 "durum": "ok",
 "sure": 411,
 "yeni_gorsel": 0,
-"stok_kontrol": "2026-12-29T06:34:49Z",
-"cikan": 0,
-"stokyok": 9,
+"stok_kontrol": "2026-12-29T10:38:26Z",
+"cikan": 5,
+"stokyok": 11,
 "aks": 53
 },
 "voltaj": {
@@ -493,31 +493,31 @@
 "cikan": 436,
 "stokyok": 6,
 "aks": 0,
-"hata": "94 ürün geldi (önceki 1637); eski katalog korundu",
+"hata": "88 ürün geldi (önceki 1637); eski katalog korundu",
 "hata_tarih": "2026-12-29"
 },
 "zaee": {
 "marka": "Zaee Giyim",
-"urun": 545,
+"urun": 544,
 "tarih": "2026-12-29",
 "durum": "ok",
 "sure": 46,
 "yeni_gorsel": 3,
-"stok_kontrol": "2026-12-29T06:51:47Z",
-"cikan": 0,
-"stokyok": 484,
+"stok_kontrol": "2026-12-29T10:55:41Z",
+"cikan": 1,
+"stokyok": 481,
 "aks": 61
 },
 "zafoni": {
 "marka": "Zafoni",
-"urun": 1492,
+"urun": 1491,
 "tarih": "2026-12-29",
 "durum": "ok",
 "sure": 271,
 "yeni_gorsel": 0,
-"stok_kontrol": "2026-12-29T06:55:51Z",
-"cikan": 0,
-"stokyok": 645,
+"stok_kontrol": "2026-12-29T11:00:18Z",
+"cikan": 1,
+"stokyok": 646,
 "aks": 0
 },
 "bybasicman": {
@@ -527,22 +527,22 @@
 "durum": "ok",
 "sure": 430,
 "yeni_gorsel": 0,
-"stok_kontrol": "2026-12-29T07:01:15Z",
+"stok_kontrol": "2026-12-29T11:06:27Z",
 "cikan": 0,
 "stokyok": 0,
 "aks": 1426
 },
 "uttbasic": {
 "marka": "UTT Basic",
-"urun": 454,
+"urun": 450,
 "tarih": "2026-12-29",
 "durum": "ok",
 "sure": 11,
 "yeni_gorsel": 0,
-"stok_kontrol": "2026-12-29T05:58:45Z",
-"cikan": 0,
+"stok_kontrol": "2026-12-29T09:57:37Z",
+"cikan": 4,
 "stokyok": 0,
-"aks": 51
+"aks": 50
 },
 "toriasman": {
 "marka": "Torias Man",
@@ -551,12 +551,12 @@
 "durum": "ok",
 "sure": 13,
 "yeni_gorsel": 26,
-"stok_kontrol": "2026-12-29T05:58:56Z",
+"stok_kontrol": "2026-12-29T09:57:47Z",
 "cikan": 0,
 "stokyok": 0,
 "aks": 10
 }
 },
 "son": "2026-12-29T00:37:46Z",
-"stok_son": "2026-12-29T07:01:15Z"
+"stok_son": "2026-12-29T11:06:27Z"
 }
